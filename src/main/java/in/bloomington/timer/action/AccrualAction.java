@@ -35,6 +35,7 @@ public class AccrualAction extends TopAction{
 	if(!back.isEmpty()){
 	    return back;
 	}
+	getAccrual();
 	if(action.equals("Save")){
 	    back = accrual.doSave();
 	    if(!back.isEmpty()){
@@ -55,7 +56,6 @@ public class AccrualAction extends TopAction{
 	    }
 	}
 	else{		
-	    getAccrual();
 	    if(!id.isEmpty()){
 		back = accrual.doSelect();
 		if(!back.isEmpty()){
@@ -80,7 +80,19 @@ public class AccrualAction extends TopAction{
 	    accrual = val;
 	}
     }
-		
+    public String getName(){
+	return accrual.getName();
+    }
+    public String getDescription(){
+	return accrual.getDescription();
+    }
+    public int getPref_max_level(){
+	return accrual.getPref_max_level();
+    }
+    public boolean getInactive(){
+	return accrual.getInactive();
+    }
+	
     public String getAccrualsTitle(){
 				
 	return accrualsTitle;

@@ -60,6 +60,17 @@ public class HourCodeConditionAction extends TopAction{
 		addMessage("Saved Successfully");
 	    }
 	}
+	if(action.equals("Delete")){
+	    back = hourcodeCondition.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);
+	    }
+	    else{
+		addMessage("Deleted Successfully");
+		id = "";
+		hourcodeCondition = new HourCodeCondition();
+	    }
+	}	
 	else{		
 	    if(!id.isEmpty()){
 		back = hourcodeCondition.doSelect();
@@ -69,6 +80,38 @@ public class HourCodeConditionAction extends TopAction{
 	    }
 	}
 	return ret;
+    }
+    public String getHour_code_id(){
+	return hourcodeCondition.getHour_code_id();
+    }
+    public String getGroup_id(){
+	return hourcodeCondition.getGroup_id();
+    }
+    public String getSalary_group_id(){
+	return hourcodeCondition.getSalary_group_id();
+    }
+    public boolean getInactive(){
+	return hourcodeCondition.getInactive();
+    }
+    @StrutsParameter(depth=2)            
+    public void setInactive(boolean val){
+	hourcodeCondition.setInactive(val);
+    }
+    @StrutsParameter(depth=2)            
+    public void setGroup_id(String val){
+	hourcodeCondition.setGroup_id(val);
+    }
+    @StrutsParameter(depth=2)            
+    public void setSalary_group_id(String val){
+	hourcodeCondition.setSalary_group_id(val);
+    }
+    @StrutsParameter(depth=2)            
+    public void setHour_code_id(String val){
+	hourcodeCondition.setHour_code_id(val);
+    }    
+    @StrutsParameter(depth=2)        
+    public HourCode getHourCode(){
+	return hourcodeCondition.getHourCode();
     }
     @StrutsParameter(depth=2)    
     public HourCodeCondition getHourcodeCondition(){
@@ -93,12 +136,15 @@ public class HourCodeConditionAction extends TopAction{
 	if(val != null && !val.isEmpty())		
 	    action = val;
     }
-    @StrutsParameter(depth=1)    
+    @StrutsParameter(depth=2)    
     public void setDepartment_id(String val){
 	if(val != null && !val.equals("-1"))		
 	    department_id = val;
+	hourcodeCondition.setDepartment_id(val);
     }
+    
     public String getDepartment_id(){
+	department_id = hourcodeCondition.getDepartment_id();
 	if(department_id.isEmpty()){
 	    return "-1";
 	}

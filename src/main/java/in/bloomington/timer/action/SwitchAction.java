@@ -81,6 +81,22 @@ public class SwitchAction extends TopAction{
 	}
 	return ret;
     }
+    // check if the employee has active/current job
+    private boolean hasCurrentJob(String e_id){
+	JobTaskList jl = new JobTaskList();
+	jl.setEmployee_id(e_id);
+	jl.setCurrentOnly();
+	jl.setActiveOnly();
+	String back = jl.find();
+	if(back.isEmpty()){
+	    List<JobTask> ones = jl.getJobs();
+	    if(ones != null && ones.size() > 0){
+		return true;
+	    }
+	}
+	return false;
+    }
+
     public String getEmployeesTitle(){
 	return employeesTitle;
     }

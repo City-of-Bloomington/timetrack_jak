@@ -49,6 +49,7 @@ public class GroupLeaveAction extends TopAction{
 	    else{
 		addMessage("Added Successfully");
 		id = groupLeave.getId();
+		group_id = groupLeave.getGroup_id();
 	    }
 	}				
 	else if(action.startsWith("Save")){
@@ -70,6 +71,19 @@ public class GroupLeaveAction extends TopAction{
 	}
 	return ret;
     }
+    public String getId(){
+	return id;
+    }
+    public String getGroup_id(){
+	return groupLeave.getGroup_id();
+    }
+    public String getSalary_group_id(){
+	return groupLeave.getSalary_group_id();
+    }
+    public boolean getInactive(){
+	return groupLeave.getInactive();
+    }
+    
     @StrutsParameter(depth=2)
     public GroupLeave getGroupLeave(){
 	if(groupLeave == null){

@@ -166,9 +166,18 @@ public class GroupLocation{
 	String back = "";
 	PreparedStatement pstmt = null;
 	ResultSet rs = null;
-	String qq = "select t.id,t.group_id,t.location_id,"+
-	    " l.ip_address,l.name,"+
-	    " g.name,g.description,g.department_id,g.excess_hours_earn_type,g.allow_pending_accrual,"+
+	String qq = "select t.id,"+
+	    " t.group_id,"+
+	    " t.location_id,"+
+	    " l.ip_address,"+
+	    " l.name,"+
+	    
+	    " g.name,"+
+	    " g.description,"+
+	    " g.department_id,"+
+	    " g.excess_hours_earn_type,"+
+	    " g.allow_pending_accrual,"+
+	    
 	    " g.clock_time_required,"+
 	    " g.include_in_auto_batch,"+	    	    
 	    " g.inactive "+
@@ -201,8 +210,8 @@ public class GroupLocation{
 			rs.getString(9),
 			rs.getString(10) != null,
 			rs.getString(11) != null,
-			rs.getString(13) != null,
-			rs.getString(14) != null);
+			rs.getString(12) != null,
+			rs.getString(13) != null);
 
 	    }
 	    else{

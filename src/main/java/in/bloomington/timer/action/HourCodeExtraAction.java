@@ -78,6 +78,27 @@ public class HourCodeExtraAction extends TopAction{
 	}
 	return ret;
     }
+    public int getTimesPerDay(){
+	return extra.getTimesPerDay();
+    }
+    public double getMaxTotalPerYear(){
+	return extra.getMaxTotalPerYear();
+    }
+    public String getHourCodeAssociateType(){
+	return extra.getHourCodeAssociateType();
+    }
+    public boolean getDefaultValueFixed(){
+	return extra.getDefaultValueFixed();
+    }
+    public String getHour_code_id(){
+	return extra.getHour_code_id();
+    }
+    public boolean isInactive(){
+	return extra.isInactive();
+    }
+    public boolean hasHourCodes(){
+	return extra.hasHourCodes();
+    }
     @StrutsParameter(depth=2)    
     public HourCodeExtra getExtra(){
 	if(extra == null){

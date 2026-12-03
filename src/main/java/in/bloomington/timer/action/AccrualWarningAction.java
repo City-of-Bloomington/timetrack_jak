@@ -71,6 +71,30 @@ public class AccrualWarningAction extends TopAction{
 	}
 	return ret;
     }
+    public String getAccrual_id(){
+	return accrualWarning.getAccrual_id();
+    }
+    public String getHourCodeNames(){
+	return accrualWarning.getHourCodeNames();
+    }
+    public double getMin_hrs(){
+	return accrualWarning.getMin_hrs();
+    }
+    public double getStep_hrs(){
+	return accrualWarning.getStep_hrs();
+    }
+    public double getRelated_accrual_max_level(){
+	return accrualWarning.getRelated_accrual_max_level();
+    }
+    public String getStep_warning_text(){
+	return accrualWarning.getStep_warning_text();
+    }
+    public String getMin_warning_text(){
+	return accrualWarning.getMin_warning_text();
+    }
+    public String getExcess_warning_text(){
+	return accrualWarning.getExcess_warning_text();
+    }    
     @StrutsParameter(depth=2)
     public AccrualWarning getAccrualWarning(){
 	if(accrualWarning == null){

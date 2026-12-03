@@ -68,7 +68,7 @@ public class HourCodeExtra implements Serializable{
     public String getHourCodeAssociateType(){
 	return hour_code_associate_type;
     }
-    public boolean getInactive(){
+    public boolean isInactive(){
 	return !inactive.isEmpty();
     }
     public boolean isActive(){

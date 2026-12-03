@@ -94,7 +94,19 @@ public class BenefitGroupAction extends TopAction{
 	    benefitGroup = val;
 	}
     }
-		
+    public String getName(){
+	return benefitGroup.getName();
+    }
+    public boolean getFullTime(){
+	return benefitGroup.getFullTime();
+    }
+    public boolean getExempt(){
+	return benefitGroup.getExempt();
+    }
+    public boolean getUnioned(){
+	return benefitGroup.getUnioned();
+    }    
+	
     public String getBenefitGroupsTitle(){
 				
 	return benefitGroupsTitle;

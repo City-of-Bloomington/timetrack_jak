@@ -94,9 +94,26 @@ public class DeptAction extends TopAction{
 	    department = val;
 	}
     }
+    
     public String getDeptsTitle(){
 				
 	return deptsTitle;
+    }
+    public String getName(){
+	return department.getName();
+    }
+    public String getDescription(){
+	return department.getDescription();
+    }    
+    public String getLdap_name(){
+	return department.getLdap_name();
+    }
+    public String getRef_id(){
+	return department.getRef_id();
+    }
+    public boolean getInactive(){
+	return department.getInactive();
+	    
     }
     @StrutsParameter(depth=1)
     public void setAction2(String val){

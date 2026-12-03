@@ -69,6 +69,24 @@ public class HourCodeExtraConditionAction extends TopAction{
 	}
 	return ret;
     }
+    public String getHourCode_id(){
+	return hourcodeCondition.getHourCode_id();
+    }
+    public int getTimesPerDay(){
+	return hourcodeCondition.getTimesPerDay();
+    }
+    public double getMaxTotalPerYear(){
+	return hourcodeCondition.getMaxTotalPerYear();
+    }
+    public String getHourCodeAssociateType(){
+	return hourcodeCondition.getHourCodeAssociateType();
+    }
+    public boolean getDefaultValueFixed(){
+	return hourcodeCondition.getDefaultValueFixed();
+    }
+    public boolean getInactive(){
+	return hourcodeCondition.getInactive();
+    }
     @StrutsParameter(depth=2)    
     public HourCodeExtraCondition getHourcodeCondition(){
 	if(hourcodeCondition == null){

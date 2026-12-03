@@ -79,6 +79,18 @@ public class EmployeeAccrualAction extends TopAction{
 	}
 	return ret;
     }
+    public  String getAccrual_id(){
+	return empAccrual.getAccrual_id();
+    }
+    public double getHours(){
+	return empAccrual.getHours();
+    }
+    public String getDate(){
+	return empAccrual.getDate();
+    }
+    public String getEmployee_related_id(){
+	return empAccrual.getEmployee_id();
+    }
     @StrutsParameter(depth=2)
     public EmployeeAccrual getEmpAccrual(){
 	if(empAccrual == null){

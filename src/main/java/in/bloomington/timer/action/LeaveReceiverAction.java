@@ -51,8 +51,8 @@ public class LeaveReceiverAction extends TopAction{
 	if(employee.isAdmin()){
 	    allDepts = true;
 	}
+	getReceiver();	
 	if(!action.isEmpty()){
-	    getReceiver();
 	    if(action.equals("Next")){
 		if(!dept_id.isEmpty()){
 		    findGroups();
@@ -86,7 +86,6 @@ public class LeaveReceiverAction extends TopAction{
 	    }
 	}
 	else if(!id.isEmpty()){
-	    getReceiver();
 	    back = receiver.doSelect();
 	    dept_id = receiver.getDepartment_id();
 	    group_id = receiver.getGroup_id();
@@ -275,7 +274,6 @@ public class LeaveReceiverAction extends TopAction{
 	    EmployeeList el = new EmployeeList();
 	    el.setActiveOnly();
 	    el.setNotTerminated();
-	    el.setUsedTimeTrack();
 	    el.setDepartment_id(dept_id);
 	    el.setHasEmail(); // full time equiv
 	    back = el.find();
@@ -313,7 +311,7 @@ public class LeaveReceiverAction extends TopAction{
 	    
     }    
     public boolean hasEmployees(){
-	getEmployees();
+	findEmployees();
 	return employees != null && employees.size() > 0;
     }
     @StrutsParameter(depth=2)

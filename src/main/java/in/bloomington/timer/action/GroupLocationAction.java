@@ -31,6 +31,7 @@ public class GroupLocationAction extends TopAction{
     List<GroupLocation> groupLocations = null;
     List<Type> departments = null;
     List<Location> locations = null;
+    List<GroupManager> groupManagers = null;
     public String execute(){
 	String ret = SUCCESS;
 	String back = canProceed("groupLocation.action");
@@ -44,6 +45,8 @@ public class GroupLocationAction extends TopAction{
 		addError(back);
 	    }
 	    else{
+		id = groupLocation.getId();
+		group_id = groupLocation.getGroup_id();
 		addMessage("Saved Successfully");
 	    }
 	}				
@@ -78,6 +81,37 @@ public class GroupLocationAction extends TopAction{
 	}
 	return ret;
     }
+    public String getGroup_id(){
+	return groupLocation.getGroup_id();
+    }
+    public Group getGroup(){
+	return groupLocation.getGroup();
+    }
+    public boolean hasGroupManagers(){
+	getGroupManagers();
+	return groupManagers != null;
+    }
+    @StrutsParameter(depth=3)
+    public List<GroupManager> getGroupManagers(){
+	//
+	if(groupManagers == null && !group_id.isEmpty()){
+	    GroupManagerList gml = new GroupManagerList();
+	    gml.setGroup_id(group_id);
+	    gml.setNotExpired();
+	    String back = gml.find();
+	    if(back.isEmpty()){
+		List<GroupManager> ones = gml.getManagers();
+		if(ones != null && ones.size() > 0){
+		    groupManagers = ones;
+		}
+	    }
+	}
+	return groupManagers;
+    }    
+    public String getLocation_id(){
+	return groupLocation.getLocation_id();
+    }    
+    
     @StrutsParameter(depth=2)
     public GroupLocation getGroupLocation(){
 	if(groupLocation == null){

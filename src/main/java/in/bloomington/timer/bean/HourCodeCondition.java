@@ -230,6 +230,7 @@ public class HourCodeCondition implements Serializable{
 	String qq = "insert into hour_code_conditions values(0,?,?,?,?,now(),null) ";
 	if(hour_code_id.isEmpty()){
 	    msg = " need to pick an hour code ";
+	    logger.error(msg+" "+qq);
 	    return msg;
 	}
 	con = UnoConnect.getConnection();
@@ -273,6 +274,39 @@ public class HourCodeCondition implements Serializable{
 	}
 	return msg;
     }
+    public String doDelete(){
+	//
+	Connection con = null;
+	PreparedStatement pstmt = null, pstmt2=null;
+	ResultSet rs = null;
+	String msg="", str="";
+	String qq = "delete from hour_code_conditions where id=? ";
+	if(id.isEmpty()){
+	    msg = " id not set ";
+	    logger.error(msg+" "+qq);
+	    return msg;
+	}
+	con = UnoConnect.getConnection();
+	if(con == null){
+	    msg = "Could not connect to DB ";
+	    return msg;
+	}							
+	logger.debug(qq);
+	try{
+	    pstmt = con.prepareStatement(qq);
+	    pstmt.setString(1, id);
+	    pstmt.executeUpdate();
+	}
+	catch(Exception ex){
+	    msg += " "+ex;
+	    logger.error(msg+":"+qq);
+	}
+	finally{
+	    Helper.databaseDisconnect(rs, pstmt, pstmt2);
+	    UnoConnect.databaseDisconnect(con);
+	}
+	return msg;
+    }    
     //
     // we can update expire date and inactive
     //
@@ -282,14 +316,17 @@ public class HourCodeCondition implements Serializable{
 	PreparedStatement pstmt = null;
 	ResultSet rs = null;
 	String msg="", str="";
+	String qq = "update hour_code_conditions set hour_code_id=?,department_id=?,salary_group_id=?,group_id=?,inactive=? where id=? ";	
 	if(id.isEmpty()){
-	    return " id not set ";
+	    msg =  " id not set ";
 	}
 	if(hour_code_id.isEmpty()){
-	    return " hour code is required";
+	    msg = " hour code is required";
 	}
-	String qq = "update hour_code_conditions set hour_code_id=?,department_id=?,salary_group_id=?,group_id=?,inactive=? where id=? ";
-				
+	if(!msg.isEmpty()){
+	    logger.error(msg+" "+qq);
+	    return msg;
+	}
 	logger.debug(qq);
 	con = UnoConnect.getConnection();				
 	if(con == null){

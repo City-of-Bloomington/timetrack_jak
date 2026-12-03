@@ -1,13 +1,14 @@
 <%@ include file="header.jsp" %>
 <div class="internal-page">
   <s:form action="group_leave" id="form_id" method="post">
-	<s:hidden name="action2" id="action2" value="" /> <s:if test="hourcodeCondition.id == ''">
-	    <h1>Group Leave Configuration</h1>
+      <s:hidden name="action2" id="action2" value="" />
+      <s:if test="id ==''">
+	  <h1>Group Leave Configuration</h1>
 	</s:if>
-	
 	<s:else>
-	    <h1>Edit Group Leave: <s:property value="groupLeave.name" /></h1>
-	    <s:hidden name="groupLeave.id" value="%{groupLeave.id}" />
+	    <h1>Edit Group Leave: <s:property value="groupLeave.group" /></h1>
+	    <s:hidden name="groupLeave.id" value="%{id}" />
+	    <s:hidden name="id" value="%{id}" />	    
 	</s:else>
 	<s:if test="hasErrors()">
 	    <s:set var="errors" value="%{errors}" />		
@@ -17,24 +18,24 @@
 	    <s:set var="messages" value="%{messages}" />					
 	    <%@ include file="messages.jsp" %>
 	</s:elseif>
-	<s:if test="groupLeave.id != ''">
+	<s:if test="id != ''">
 	    <div class="form-group">
 		<label>ID</label>
-		<s:property value="%{groupLeave.id}" />
+		<s:property value="%{id}" />
 	    </div>
 	</s:if>
 	<div class="form-group">
 	    <label>Salary Group</label>
-	    <s:select name="groupLeave.salary_group_id" value="%{groupLeave.salary_group_id}" list="salaryGroups" listKey="id" listValue="name" headerKey="-1" headerValue="Pick salary group" required="true" />
+	    <s:select name="groupLeave.salary_group_id" value="%{salary_group_id}" list="salaryGroups" listKey="id" listValue="name" headerKey="-1" headerValue="Pick salary group" required="true" />
 	</div>
 	<div class="form-group">
 	    <label>Department</label>
-	    <s:select name="groupLeave.department_id" value="%{groupLeave.department_id}" list="departments" listKey="id" listValue="name" headerKey="-1" id="department_id_change" headerValue="All" />
+	    <s:select name="department_id" value="%{department_id}" list="departments" listKey="id" listValue="name" headerKey="-1" id="department_id_change" headerValue="All" />
 	</div>
-	<s:if test="groupLeave.id != ''">
+	<s:if test="id != ''">
 	    <div class="form-group">
 		<label>Group</label>
-		<s:select name="groupLeave.group_id" value="%{groupLeave.group_id}" list="groups" listKey="id" listValue="name" headerKey="-1" headerValue="All" /> (to pick a group pick a department first) <br />
+		<s:select name="groupLeave.group_id" value="%{group_id}" list="groups" listKey="id" listValue="name" headerKey="-1" headerValue="All" /> (to pick a group pick a department first) <br />
 	    </div>
 	</s:if>
 	<s:else>
@@ -45,14 +46,14 @@
 		</select>
 	    </div>
 	</s:else>
-	<s:if test="groupLeave.id != ''">
+	<s:if test="id != ''">
 	    <div class="form-group">
 		<label>Inactive ?</label>
-		<s:checkbox name="groupLeave.inactive" value="%{groupLeave.inactive}" /> Yes (check to dissable)
+		<s:checkbox name="groupLeave.inactive" value="%{inactive}" /> Yes (check to dissable)
 	    </div>
 	</s:if>
 	<div class="button-group">
-	    <s:if test="groupLeave.id == ''">
+	    <s:if test="id ==''">
 		<s:submit name="action" type="button" value="Save" />
 	    </s:if>
 	    <s:else>

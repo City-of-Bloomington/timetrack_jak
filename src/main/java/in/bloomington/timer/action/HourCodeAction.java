@@ -43,6 +43,7 @@ public class HourCodeAction extends TopAction{
 		addError(back);
 	    }
 	    else{
+		id = hourcode.getId();
 		addMessage("Added Successfully");
 	    }
 	}				
@@ -65,6 +66,37 @@ public class HourCodeAction extends TopAction{
 	}
 	return ret;
     }
+    public String getName(){
+	return hourcode.getName();
+    }
+    public String getDescription(){
+	return hourcode.getDescription();
+    }
+    public String getRecord_method(){
+	return hourcode.getRecord_method();
+    }
+    public String getAccrual_id(){
+	return hourcode.getAccrual_id();
+    }
+    public boolean getReg_default(){
+	return hourcode.getReg_default();
+    }
+    public boolean isHolidayRelated(){
+	return hourcode.isHolidayRelated();
+    }
+    public String getType(){
+	return hourcode.getType();
+    }
+    public double getDefaultMonetaryAmount(){
+	return hourcode.getDefaultMonetaryAmount();
+    }    
+    public double getEarnFactor(){
+	return hourcode.getEarnFactor();
+    }
+    public boolean getInactive(){
+	return hourcode.isInactive();
+    }
+    
     @StrutsParameter(depth=2)    
     public HourCode getHourcode(){
 	if(hourcode == null){

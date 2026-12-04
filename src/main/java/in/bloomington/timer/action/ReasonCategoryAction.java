@@ -41,6 +41,7 @@ public class ReasonCategoryAction extends TopAction{
 		addError(back);
 	    }
 	    else{
+		id = reasonCategory.getId();
 		addMessage("Added Successfully");
 	    }
 	}				
@@ -53,8 +54,18 @@ public class ReasonCategoryAction extends TopAction{
 		addMessage("Saved Successfully");
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = reasonCategory.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);
+	    }
+	    else{
+		id="";
+		reasonCategory = new ReasonCategory();		
+		addMessage("Deleted Successfully");
+	    }
+	}	
 	else{		
-
 	    if(!id.isEmpty()){
 		back = reasonCategory.doSelect();
 		if(!back.isEmpty()){
@@ -63,6 +74,9 @@ public class ReasonCategoryAction extends TopAction{
 	    }
 	}
 	return ret;
+    }
+    public String getName(){
+	return reasonCategory.getName();
     }
     @StrutsParameter(depth=2)
     public ReasonCategory getReasonCategory(){

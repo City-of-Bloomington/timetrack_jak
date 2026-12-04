@@ -59,6 +59,17 @@ public class HourCodeExtraConditionAction extends TopAction{
 		addMessage("Saved Successfully");
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = hourcodeCondition.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);
+	    }
+	    else{
+		addMessage("Deleted Successfully");
+		id = "";
+		hourcodeCondition = new HourCodeExtraCondition();
+	    }
+	}	
 	else{		
 	    if(!id.isEmpty()){
 		back = hourcodeCondition.doSelect();

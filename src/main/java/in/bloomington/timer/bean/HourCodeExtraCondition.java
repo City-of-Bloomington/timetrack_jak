@@ -297,6 +297,39 @@ public class HourCodeExtraCondition implements Serializable{
 
 	return msg;
     }
+    public String doDelete(){
+	//
+	Connection con = null;
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+	String msg="", str="";
+	if(id.isEmpty()){
+	    msg = "id not set";
+	    logger.error(msg);
+	    return msg;
+	}
+	String qq = "delete from hour_code_extra_conditions where id=?";
+	logger.debug(qq);
+	con = UnoConnect.getConnection();				
+	if(con == null){
+	    msg = "Could not connect to DB ";
+	    return msg;
+	}			
+	try{
+	    pstmt = con.prepareStatement(qq);
+	    pstmt.setString(1, id);
+	    pstmt.executeUpdate();
+	}
+	catch(Exception ex){
+	    msg += " "+ex;
+	    logger.error(msg+":"+qq);
+	}
+	finally{
+	    Helper.databaseDisconnect(pstmt, rs);
+	    UnoConnect.databaseDisconnect(con);
+	}
+	return msg;
+    }    
 
 }
 
@@ -336,7 +369,8 @@ public class HourCodeExtraCondition implements Serializable{
   FOREIGN KEY (hour_code_id) REFERENCES hour_codes (id)  
   )engine=InnoDB;    
 
-  
-  
+    alter table hour_code_extra_conditions modify
+    hour_code_associate_type enum('Regular','Used','Earned','Overtime','Unpaid','Other','Call Out','Monetary') default 'Regular';
+    
   
  */

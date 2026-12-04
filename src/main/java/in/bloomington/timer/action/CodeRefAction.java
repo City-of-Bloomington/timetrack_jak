@@ -56,7 +56,6 @@ public class CodeRefAction extends TopAction{
 	    }
 	}
 	else if(action.startsWith("Delete")){
-	    getCodeRef();
 	    back = codeRef.doDelete();
 	    if(!back.isEmpty()){
 		addError(back);
@@ -77,6 +76,22 @@ public class CodeRefAction extends TopAction{
 	}
 	return ret;
     }
+    public String getCode_id(){
+	return codeRef.getCode_id();
+    }
+    public String getCode(){
+	return codeRef.getCode();
+    }
+    public String getNw_code(){
+	return codeRef.getNw_code();
+    }
+    public String getGl_value(){
+	return codeRef.getGl_value();
+    }
+    public String getPto_ratio(){
+	return codeRef.getPto_ratio();
+    }    
+    
     @StrutsParameter(depth=2)
     public CodeRef getCodeRef(){
 	if(codeRef == null){

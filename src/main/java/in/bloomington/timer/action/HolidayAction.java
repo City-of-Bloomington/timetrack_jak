@@ -61,7 +61,6 @@ public class HolidayAction extends TopAction{
 	    back = holiday.doDelete();
 	    if(!back.isEmpty()){
 		addError(back);
-																
 	    }
 	    else{
 		addMessage("Deleted Successfully");
@@ -79,6 +78,12 @@ public class HolidayAction extends TopAction{
 	    }
 	}
 	return ret;
+    }
+    public String getName(){
+	return holiday.getName();
+    }
+    public String getDate(){
+	return holiday.getDate();
     }
     @StrutsParameter(depth=2)    
     public Holiday getHoliday(){

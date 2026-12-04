@@ -50,8 +50,10 @@
 		<s:submit name="action" type="button" value="Save" />
 	    </s:if>
 	    <s:else>
-		<a href="<s:property value='#application.url' />hourcodeExtraCondition.action?" class="button">New Earn Code Extra Restriction</a>
-		<s:submit name="action" type="button" value="Save Changes" />				
+		<s:submit name="action" type="button" value="Save Changes" />
+		<a href="<s:property value='#application.url' />hourcodeExtraCondition.action?action=Delete&id=<s:property value='id' />" class="button">Delete</a>		
+		<a href="<s:property value='#application.url' />hourcodeExtraCondition.action?" class="button">New Earn Code Extra Restriction</a>		
+
 	    </s:else>
 	</div>		
     </s:form>

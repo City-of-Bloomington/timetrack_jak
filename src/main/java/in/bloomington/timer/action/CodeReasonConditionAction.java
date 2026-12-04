@@ -82,6 +82,21 @@ public class CodeReasonConditionAction extends TopAction{
 	}
 	return ret;
     }
+    public String getReason_id(){
+	return condition.getReason_id();
+    }
+    public String getHour_code_id(){
+	return condition.getHour_code_id();
+    }
+    public String getSalary_group_id(){
+	return condition.getSalary_group_id();
+    }
+    public String getGroup_id(){
+	return condition.getGroup_id();
+    }
+    public boolean getInactive(){
+	return condition.getInactive();
+    }
     @StrutsParameter(depth=2)
     public CodeReasonCondition getCondition(){
 	if(condition == null){
@@ -110,6 +125,7 @@ public class CodeReasonConditionAction extends TopAction{
 	    department_id = val;
     }
     public String getDepartment_id(){
+	department_id = condition.getDepartment_id();
 	if(department_id.isEmpty()){
 	    return "-1";
 	}

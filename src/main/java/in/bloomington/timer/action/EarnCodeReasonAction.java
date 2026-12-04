@@ -43,6 +43,8 @@ public class EarnCodeReasonAction extends TopAction{
 	    }
 	    else{
 		addMessage("Added Successfully");
+		id = reason.getId();
+		reason = new EarnCodeReason();
 	    }
 	}				
 	else if(action.startsWith("Save")){
@@ -52,8 +54,20 @@ public class EarnCodeReasonAction extends TopAction{
 	    }
 	    else{
 		addMessage("Saved Successfully");
+
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = reason.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);
+	    }
+	    else{
+		addMessage("Deleted Successfully");
+		id = "";
+		reason = new EarnCodeReason(id);		
+	    }
+	}	
 	else{		
 	    if(!id.isEmpty()){
 		back = reason.doSelect();
@@ -63,6 +77,18 @@ public class EarnCodeReasonAction extends TopAction{
 	    }
 	}
 	return ret;
+    }
+    public String getName(){
+	return reason.getName();
+    }
+    public String getDescription(){
+	return reason.getDescription();
+    }
+    public String getReason_category_id(){
+	return reason.getReason_category_id();
+    }
+    public boolean getInactive(){
+	return reason.getInactive();
     }
     @StrutsParameter(depth=2)
     public EarnCodeReason getReason(){

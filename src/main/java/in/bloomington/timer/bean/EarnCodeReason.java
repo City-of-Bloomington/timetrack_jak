@@ -243,8 +243,7 @@ public class EarnCodeReason{
 	}
 	try{
 	    pstmt = con.prepareStatement(qq);
-	    int jj = 1;
-	    pstmt.setString(jj++,id);
+	    pstmt.setString(1,id);
 	    pstmt.executeUpdate();
 	    name = "";
 	    description = "";

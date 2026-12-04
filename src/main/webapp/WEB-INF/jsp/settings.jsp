@@ -15,6 +15,7 @@
 	    <ul>
 		<li><a href="<s:property value='#application.url'/>accrual.action">Accrual Types</a></li>
 		<li><a href="<s:property value='#application.url'/>accrualWarning.action">Accrual Warnings </a></li>
+		<li><a href="<s:property value='#application.url'/>contribute.action"">Earn Code Accraul Contributers</a></li>
 		<li><a href="<s:property value='#application.url'/>annuance.action">Annuancements </a></li>		
 		<li><a href="<s:property value='#application.url'/>location.action">Locations</a></li>				
 		<li><a href="<s:property value='#application.url'/>benefitGroup.action">Benefit Groups</a></li>
@@ -34,7 +35,7 @@
 		<li><a href="<s:property value='#application.url'/>reasonCategory.action">Earn Code Reason Categories</a></li>				
 		<li><a href="<s:property value='#application.url'/>codeReason.action">Earn Code Reasons</a></li>
 		<li><a href="<s:property value='#application.url'/>codeReasonCondition.action">Earn Code Reason Restrictions </a></li>				
-		<li><a href="<s:property value='#application.url'/>contribute.action"">Earn Code Accraul Contributers</a></li>				
+
 		<li><a href="<s:property value='#application.url'/>holiday.action">Holidays</a></li>				
 		<li><a href="<s:property value='#application.url'/>group.action">Groups</a></li>
 		<li><a href="<s:property value='#application.url'/>payperiod.action">Pay Periods</a></li>				

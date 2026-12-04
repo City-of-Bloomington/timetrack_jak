@@ -15,7 +15,7 @@ import org.apache.logging.log4j.Logger;
 
 public class Holiday{
 
-    String id="", date = "", description="";
+    String id="", date = "", name="";
     boolean debug = false;
     static Logger logger = LogManager.getLogger(Holiday.class);
     static SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");	
@@ -30,7 +30,7 @@ public class Holiday{
 	debug = deb;
 	setId(val);
 	setDate(val2);
-	setDescription(val3);
+	setName(val3);
     }
 	
     public String getId(){
@@ -40,9 +40,12 @@ public class Holiday{
 	return date;
     }
 
+    public String getName(){
+	return name;
+    }
     public String getDescription(){
-	return description;
-    }	
+	return name;
+    }
     //
     // setters
     //
@@ -55,9 +58,9 @@ public class Holiday{
 	    date = val;
 	}
     }	
-    public void setDescription(String val){
+    public void setName(String val){
 	if(val != null)
-	    description = val;
+	    name = val;
     }
     public  String doSave(){
 	//
@@ -68,8 +71,8 @@ public class Holiday{
 	String qq = "insert into "+ 
 	    " holidays values(0,?,?) ";
 	String back = "";
-	if(date.isEmpty() || description.isEmpty()){
-	    back = " date or description not set ";
+	if(date.isEmpty() || name.isEmpty()){
+	    back = " date or name not set ";
 	    return back;
 	}
 	con = UnoConnect.getConnection();				
@@ -84,7 +87,7 @@ public class Holiday{
 	    pstmt = con.prepareStatement(qq);
 	    int jj = 1;
 	    pstmt.setDate(jj++, new java.sql.Date(dateFormat.parse(date).getTime()));			
-	    pstmt.setString(jj++,description);			
+	    pstmt.setString(jj++,name);			
 	    pstmt.executeUpdate();
 	    Helper.databaseDisconnect(pstmt, rs);
 	    //
@@ -120,8 +123,8 @@ public class Holiday{
 	    " set date=?, description=? "+			
 	    " where id = ? ";
 	String back = "";
-	if(id.isEmpty() || date.isEmpty() || description.isEmpty()){
-	    back = " date, description or id not set ";
+	if(id.isEmpty() || date.isEmpty() || name.isEmpty()){
+	    back = " date, name or id not set ";
 	    return back;
 	}
 	con = UnoConnect.getConnection();	
@@ -136,7 +139,7 @@ public class Holiday{
 	    pstmt = con.prepareStatement(qq);
 	    int jj = 1;
 	    pstmt.setDate(jj++, new java.sql.Date(dateFormat.parse(date).getTime()));			
-	    pstmt.setString(jj++,description);			
+	    pstmt.setString(jj++,name);			
 	    pstmt.setString(jj++,id);
 	    pstmt.executeUpdate();
 
@@ -175,8 +178,7 @@ public class Holiday{
 	}
 	try{
 	    pstmt = con.prepareStatement(qq);
-	    int jj = 1;
-	    pstmt.setString(jj++,id);
+	    pstmt.setString(1,id);
 	    pstmt.executeUpdate();
 	}
 	catch(Exception ex){
@@ -212,10 +214,8 @@ public class Holiday{
 	    pstmt.setString(jj,id);
 	    rs = pstmt.executeQuery();
 	    if(rs.next()){
-		String str = rs.getString(1);
-		String str2 = rs.getString(2);
-		setDate(str);
-		setDescription(str2);
+		setDate(rs.getString(1));
+		setName(rs.getString(2));
 	    }
 	}
 	catch(Exception ex){

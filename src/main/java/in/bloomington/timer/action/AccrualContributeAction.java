@@ -25,7 +25,7 @@ public class AccrualContributeAction extends TopAction{
     static final long serialVersionUID = 3800L;	
     static Logger logger = LogManager.getLogger(AccrualContributeAction.class);
     //
-    String contributesTitle = "Current Accrual Contribute Types";
+    String contributesTitle = "Current Accrual Contributes";
     AccrualContribute contribute = null;
     List<AccrualContribute> contributes = null;
     List<Accrual> accruals = null;
@@ -44,6 +44,7 @@ public class AccrualContributeAction extends TopAction{
 	    }
 	    else{
 		addMessage("Saved Successfully");
+		id = contribute.getId();
 	    }
 	}				
 	else if(action.startsWith("Save")){
@@ -55,6 +56,17 @@ public class AccrualContributeAction extends TopAction{
 		addMessage("Saved Successfully");
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = contribute.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);
+	    }
+	    else{
+		addMessage("Delete Successfully");
+		id = "";
+		contribute = new AccrualContribute();		
+	    }
+	}	
 	else{		
 	    if(!id.isEmpty()){
 		back = contribute.doSelect();
@@ -64,6 +76,18 @@ public class AccrualContributeAction extends TopAction{
 	    }
 	}
 	return ret;
+    }
+    public String getName(){
+	return contribute.getName();
+    }
+    public String getAccrual_id(){
+	return contribute.getAccrual_id();
+    }
+    public String getHourCode_id(){
+	return contribute.getHourCode_id();
+    }
+    public double getFactor(){
+	return contribute.getFactor();
     }
     @StrutsParameter(depth=2)
     public AccrualContribute getContribute(){

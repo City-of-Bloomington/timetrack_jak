@@ -43,6 +43,7 @@ public class PositionAction extends TopAction{
 		addError(back);
 	    }
 	    else{
+		id = position.getId();
 		addMessage("Saved Successfully");
 	    }
 	}				
@@ -55,6 +56,17 @@ public class PositionAction extends TopAction{
 		addMessage("Updated Successfully");
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = position.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);
+	    }
+	    else{
+		addMessage("Deleted Successfully");
+		id="";
+		position = new Position();
+	    }
+	}	
 	else{		
 	    if(!id.isEmpty()){
 		back = position.doSelect();
@@ -64,6 +76,18 @@ public class PositionAction extends TopAction{
 	    }
 	}
 	return ret;
+    }
+    public String getName(){
+	return position.getName();
+    }
+    public String getAlias(){
+	return position.getAlias();
+    }
+    public String getDescription(){
+	return position.getDescription();
+    }
+    public boolean getInactive(){
+	return position.getInactive();
     }
     @StrutsParameter(depth=2)
     public Position getPosition(){

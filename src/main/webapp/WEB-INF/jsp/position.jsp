@@ -6,8 +6,9 @@
 			<h1>New Position</h1>
 		</s:if>
 		<s:else>
-			<h1>Edit <s:property value="%{position.name}" /></h1>
-			<s:hidden name="position.id" value="%{position.id}" />
+			<h1>Edit <s:property value="name" /></h1>
+			<s:hidden name="position.id" value="%{id}" />
+			<s:hidden name="id" value="%{id}" />			
 		</s:else>
 		<s:if test="hasMessages()">
 			<s:set var="messages" value="messages" />			
@@ -18,39 +19,41 @@
 			<%@ include file="errors.jsp" %>
 		</s:elseif>
 	  <div class="width-one-half">
-			<s:if test="position.id != ''">
+			<s:if test="id != ''">
 				<div class="form-group">
-					<label>ID: <s:property value="position.id" /> </label>
+					<label>ID: <s:property value="id" /> </label>
 				</div>
 			</s:if>
 			<div class="form-group">
 				<label>Name</label>
-				<s:textfield name="position.name" value="%{position.name}" size="30" maxlength="64" requiredLabel="true" required="true" id="position_name_id" />
+				<s:textfield name="position.name" value="%{name}" size="30" maxlength="64" requiredLabel="true" required="true" id="position_name_id" />
 			</div>
 			<div class="form-group">
 				<label>Alias</label>
-				<s:textfield name="position.alias" value="%{position.alias}" size="30" maxlength="64" requiredLabel="true" required="true" />
+				<s:textfield name="position.alias" value="%{alias}" size="30" maxlength="64" requiredLabel="true" required="true" />
 			</div>
 			<div class="form-group">
 				<label>Description</label>
-				<s:textarea name="position.description" value="%{position.description}" rows="5" cols="50" />
+				<s:textarea name="position.description" value="%{description}" rows="5" cols="50" />
 			</div>
 			<div class="form-group">
 				<label>Inactive?</label>
-				<s:checkbox name="position.inactive" value="%{position.inactive}" fieldValue="true" />Yes
+				<s:checkbox name="position.inactive" value="%{inactive}" fieldValue="true" />Yes
 			</div>
-			<s:if test="position.id == ''">
+			<div class="button-group">
+			<s:if test="id == ''">
 				<s:submit name="action" position="button" value="Save" class="button"/></dd>
 			</s:if>
 			<s:else>
-				<div class="button-group">
-					<a href="<s:property value='#application.url'/>position.action" class="button">New Position</a>&nbsp;&nbsp;
-					<s:submit name="action" position="button" value="Save Changes" class="button"/>
-				</div>
+				<s:submit name="action" position="button" value="Save Changes" class="button"/>
+				<s:submit name="action" position="button" value="Delete" class="button"/>
+				<a href="<s:property value='#application.url'/>position.action" class="button">New Position</a>&nbsp;&nbsp;
+			
 			</s:else>
+			</div>	
 		</div>
 	</s:form>
-	<s:if test="position.id == ''">
+	<s:if test="id == ''">
 		<s:if test="positions != null">
 			<s:set var="positions" value="positions" />
 			<s:set var="positionsTitle" value="positionsTitle" />

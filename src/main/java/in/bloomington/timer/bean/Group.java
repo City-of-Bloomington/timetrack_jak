@@ -515,7 +515,10 @@ department = new Department(department_id,
 	if(name.isEmpty()){
 	    return " name not set ";
 	}
-	String qq = "update `groups` set name=?,description=?,department_id=?,"+
+	String qq = "update `groups` set "+
+	    "name=?,"+
+	    "description=?,"+
+	    "department_id=?,"+
 	    "excess_hours_earn_type=?,"+ // renamed
 	    "allow_pending_accrual=?,"+
 	    "clock_time_required=?,"+
@@ -525,6 +528,7 @@ department = new Department(department_id,
 	con = UnoConnect.getConnection();
 	if(con == null){
 	    msg = "Could not connect to DB ";
+	    logger.error(msg);
 	    return msg;
 	}			
 	try{
@@ -585,7 +589,7 @@ department = new Department(department_id,
 	PreparedStatement pstmt = null;
 	ResultSet rs = null;
 	String msg="", str="";
-	String qq = "delete `groups` where id=? ";
+	String qq = "delete from `groups` where id=? ";
 	logger.debug(qq);
 	con = UnoConnect.getConnection();
 	if(con == null){

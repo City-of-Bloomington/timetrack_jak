@@ -178,7 +178,7 @@ public class Position implements java.io.Serializable{
 		cnt = rs.getInt(1);
 	    }
 	    if(cnt > 0){
-		msg = "This name alrady exist";
+		msg = "This name already exist";
 	    }
 	    else {
 		pstmt2 = con.prepareStatement(qq2);
@@ -298,6 +298,32 @@ public class Position implements java.io.Serializable{
 	    UnoConnect.databaseDisconnect(con);
 	}
 	return msg;
-    }		
+    }
+    public String doDelete(){
+	Connection con = null;
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+	String msg="", str="";
+	String qq = " delete from positions where id=?";
+	con = UnoConnect.getConnection();
+	if(con == null){
+	    msg = "Could not connect to DB ";
+	    return msg;
+	}
+	try{
+	    pstmt = con.prepareStatement(qq);
+	    pstmt.setString(1, id);
+	    pstmt.executeUpdate();
+	}
+	catch(Exception ex){
+	    msg += " "+ex;
+	    logger.error(msg+":"+qq);
+	}
+	finally{
+	    Helper.databaseDisconnect(pstmt, rs);
+	    UnoConnect.databaseDisconnect(con);
+	}
+	return msg;
+    }		    
 
 }

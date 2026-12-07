@@ -22,7 +22,7 @@
 		</div>
 	</s:form>
 	<br />
-	Current Pay Period <s:property value="currentPayPeriod.dateRange" />
+	Current Pay Period <s:property value="currentPayPeriod" />
 	<br />
 	<s:if test="action != '' && hasPayPeriods()">
 		<table class="groups width-one-half">

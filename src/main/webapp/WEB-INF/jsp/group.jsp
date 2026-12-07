@@ -1,15 +1,7 @@
 <%@ include file="header.jsp" %>
 <div class="internal-page">
     <s:form action="group" id="form_id" method="post" >
-	<s:hidden name="action2" id="action2" value="" />
-	<s:if test="id == ''">
-	    <h1>New group</h1>
-	</s:if>
-	<s:else>
-	    <h1>Edit Group: <s:property value="%{name}" /></h1>
-	    <s:hidden id="group.id" name="group.id" value="%{id}" />
-	</s:else>
-	<s:if test="hasMessages()">
+    	<s:if test="hasMessages()">
 	    <s:set var="messages" value="%{messages}" />			
 	    <%@ include file="messages.jsp" %>
 	</s:if>
@@ -17,6 +9,15 @@
 	    <s:set var="errors" value="%{errors}" />			
 	    <%@ include file="errors.jsp" %>
 	</s:elseif>
+	<s:hidden name="action2" id="action2" value="" />
+	<s:if test="id == ''">
+	    <h1>New group</h1>
+	</s:if>
+	<s:else>
+	    <h1>Edit Group: <s:property value="name" /></h1>
+	    <s:hidden name="group.id" value="%{id}" id="group_id"/>
+	    <s:hidden name="id" value="%{id}" id="id"/>	    
+	</s:else>
 	<ul>
 	    <li>Excess Hours Earn Type is the compensatory type either 'Earn Time' such as 'CE1.0 Comp Time' or Monetary such as 'OT1.0 Overtime' for certain groups such as union, if hours worked exceeds weekly, daily or pay period hours. The Donation is for groups that do not earn either. </li>
 	</ul>
@@ -64,42 +65,45 @@
 		<label>Inactive?</label>
 		<s:checkbox name="group.inactive" value="%{inactive}" fieldValue="true" />Yes
 	    </div>
-	    
-	    <s:if test="group.id == ''">
+	  <div class="button-group">		    
+	    <s:if test="id == ''">
 		<s:submit name="action" type="button" value="Save" class="button"/>
 	    </s:if>
 	    <s:else>
-		<div class="button-group">
+		    <s:submit name="action" type="button" value="Save Changes" class="button"/>
+		    
+		    <a href="<s:property value='#application.url'/>group.action" class="button">New Group</a>
+		    <s:submit name="action" type="button" value="Delete" class="button"/>
 		    <a href="<s:property value='#application.url' />groupManagerAdd.action?group_id=<s:property value='id' />" class="button">Assign managers to group </a>
 		    <a href="<s:property value='#application.url' />groupJobTerminate.action?group_id=<s:property value='id' />" class="button">Terminate group jobs</a>	  
-		    <a href="<s:property value='#application.url'/>group.action" class="button">New Group</a><s:submit name="action" type="button" value="Save Changes" class="button"/>
 		    <s:if test="hasNoShift()">
 			<a href="<s:property value='#application.url'/>groupShift.action?group_id=<s:property value='id' />" class="button">Add Time Rounding</a>		
 		    </s:if>
-		</div>
+	
 	    </s:else>
+	    	</div>	
 	</div>
     </s:form>
 
-    <s:if test="group.id != ''">
-	<s:if test="group.hasEmployees()">
-	    <s:set var="employees" value="%{group.employees}" />
+    <s:if test="id != ''">
+	<s:if test="hasEmployees()">
+	    <s:set var="employees" value="%{employees}" />
 	    <s:set var="employeesTitle" value="'Group Members'" />
 	    <%@ include file="employees.jsp" %>
 	</s:if>
-	<s:if test="group.hasJobs()">
-	    <s:set var="jobTasks" value="%{group.jobs}" />
+	<s:if test="hasJobs()">
+	    <s:set var="jobTasks" value="%{jobs}" />
 	    <s:set var="jobTasksTitle" value="'Group Jobs'" />
 	    <s:set var="skipGroupName" value="'true'" />	    
 	    <%@ include file="jobTasks.jsp" %>
 	</s:if>	
-	<s:if test="group.hasGroupShifts()">
-	    <s:set var="groupShifts" value="%{group.groupShifts}" />
+	<s:if test="hasGroupShifts()">
+	    <s:set var="groupShifts" value="%{groupShifts}" />
 	    <s:set var="groupShiftsTitle" value="'Group Shifts'" />
 	    <%@ include file="groupShifts.jsp" %>
 	</s:if>
-	<s:if test="group.hasLocation()">
-	    <s:set var="location" value="%{group.location}" />
+	<s:if test="hasLocation()">
+	    <s:set var="location" value="%{location}" />
 	    <s:set var="LocationTitle" value="'Group Location'" />
 	    <%@ include file="location_row.jsp" %>
 	</s:if>	
@@ -110,7 +114,6 @@
 	    <%@ include file="groupManagers.jsp" %>
 	</s:if>
     </s:if>
-    
     <s:else>
 	<s:if test="groups != null">
 	    <s:set var="groups" value="groups" />

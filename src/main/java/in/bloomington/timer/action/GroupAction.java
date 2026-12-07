@@ -55,13 +55,24 @@ public class GroupAction extends TopAction{
 	else if(action.startsWith("Save")){
 	    back = group.doUpdate();
 	    if(!back.isEmpty()){
-		addError(back);								
+		addError(back);
 	    }
 	    else{
 		id = group.getId();
 		addMessage("Updated Successfully");
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = group.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);								    }
+	    else{
+		addMessage("Deleted Successfully");
+		id="";
+		group = new Group();
+	    }
+
+	}				
 	else if(action.startsWith("Edit")){
 	    if(!id.isEmpty()){
 		back = group.doSelect();
@@ -81,7 +92,7 @@ public class GroupAction extends TopAction{
 	}
 	return ret;
     }
-    @StrutsParameter(depth=3)    
+    @StrutsParameter(depth=2)    
     public Group getGroup(){ 
 	if(group == null){
 	    group = new Group();
@@ -151,16 +162,7 @@ public class GroupAction extends TopAction{
     public String getDepartment_id(){
 	return group.getDepartment_id();
     }
-    /**
-    public boolean hasGroupManagers(){
-	return group.hasGroupManagers();
-    }
 
-    @StrutsParameter(depth=3)    
-    public List<GroupManager> getGroupManagers(){
-	return group.getGoupManagers();
-    }
-    */
     public String getGroupsTitle(){
 	return groupsTitle;
     }

@@ -33,7 +33,6 @@ public class SearchEmployeeAction extends TopAction{
     public String execute(){
 	String ret = SUCCESS;
 	String back = "";
-	System.err.println("action "+action);
 	getEmplst();
 	if(!action.isEmpty()){
 	    back = emplst.find();

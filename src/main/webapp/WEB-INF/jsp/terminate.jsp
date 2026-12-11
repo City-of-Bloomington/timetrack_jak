@@ -41,9 +41,11 @@
 		    </div>
 		</div>
 	    </div>
-	    <s:if test="action == ''">
-		<s:submit name="action" type="button" value="Submit" class="button"/>
-	    </s:if>
+	    <div class="button-group">	    	    
+		<s:if test="action == ''">
+		    <s:submit name="action" type="button" value="Submit" class="button"/>
+		</s:if>
+	    </div>
 	</div>
     </s:form>
     <s:if test="action != null">

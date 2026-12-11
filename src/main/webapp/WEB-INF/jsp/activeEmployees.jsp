@@ -71,7 +71,9 @@
 		</s:if>
 	    </div>
 	</z:if>
-	<s:submit name="action" type="button" value="Submit" class="button"/>			
+	<div class="button-group">	
+	    <s:submit name="action" type="button" value="Submit" class="button"/>
+	</div>
     </s:form>
 </div>
 

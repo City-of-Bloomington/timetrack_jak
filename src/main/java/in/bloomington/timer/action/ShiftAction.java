@@ -42,6 +42,7 @@ public class ShiftAction extends TopAction{
 	    }
 	    else{
 		addMessage("Added Successfully");
+		id = shift.getId();
 	    }
 	}				
 	else if(action.startsWith("Save")){
@@ -54,8 +55,17 @@ public class ShiftAction extends TopAction{
 		addMessage("Added Successfully");
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = shift.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);								    }
+	    else{
+		addMessage("Deleted Successfully");
+		id = "";
+		shift = new Shift();
+	    }
+	}	
 	else{		
-	    // getShift();
 	    if(!id.isEmpty()){
 		back = shift.doSelect();
 		if(!back.isEmpty()){
@@ -64,6 +74,27 @@ public class ShiftAction extends TopAction{
 	    }
 	}
 	return ret;
+    }
+    public String getName(){
+	return shift.getName();
+    }
+    public int getStartHour(){
+	return shift.getStartHour();
+    }
+    public int getStartMinute(){
+	return shift.getStartMinute();
+    }
+    public double getDuration(){
+	return shift.getDuration();
+    }
+    public int getStartMinuteWindow(){
+	return shift.getStartMinuteWindow();
+    }
+    public int getEndMinuteWindow(){
+	return shift.getEndMinuteWindow();
+    }
+    public int getMinuteRounding(){
+	return shift.getMinuteRounding();
     }
     @StrutsParameter(depth=2)
     public Shift getShift(){ 

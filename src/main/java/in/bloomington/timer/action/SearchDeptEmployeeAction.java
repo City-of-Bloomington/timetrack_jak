@@ -31,7 +31,7 @@ public class SearchDeptEmployeeAction extends TopAction{
     String department_id = "";
     public String execute(){
 	String ret = SUCCESS;
-	String back = canProceed("salaryGroup.action");
+	String back = canProceed("departmentEmployee.action");
 	if(!back.isEmpty()){
 	    return back;
 	}
@@ -68,6 +68,12 @@ public class SearchDeptEmployeeAction extends TopAction{
 	}
 	return ret;
     }
+    public String getEmp_id(){
+	return deptEmpLst.getEmployee_id();
+    }
+    public String getName(){
+	return deptEmpLst.getName();
+    }
     @StrutsParameter(depth=3)
     public DepartmentEmployeeList getDeptEmpLst(){ 
 	if(deptEmpLst == null){
@@ -86,9 +92,6 @@ public class SearchDeptEmployeeAction extends TopAction{
 		
     public String getDepartment_id(){
 	return deptEmpLst.getDepartment_id();
-    }
-    public String getName(){
-	return deptEmpLst.getName();
     }
     public String getEmployee_number(){
 	return deptEmpLst.getEmployee_number();

@@ -338,15 +338,32 @@ public class SalaryGroup implements Serializable{
 	    UnoConnect.databaseDisconnect(con);
 	}
 	return msg;
-    }		
-    /**
-       Part Time (no benefit 29 hrs a week
-       Issue warning if week total exceeds 29
-       
-       insert into salary_groups values(13,'Seasonal','Seasonal Employee',14,'Other',null);
-       insert into salary_groups values(14,'Part Time','Part Time No Benefit',1,'Other',null);
-       
+    }
+    public String doDelete(){
+	Connection con = null;
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+	String msg="", str="";
+	String qq = " delete from salary_groups where id=?";
+	con = UnoConnect.getConnection();
+	if(con == null){
+	    msg = "Could not connect to DB ";
+	    return msg;
+	}				
+	try{
+	    pstmt = con.prepareStatement(qq);
+	    pstmt.setString(1, id);
+	    pstmt.executeUpdate();
+	}
+	catch(Exception ex){
+	    msg += " "+ex;
+	    logger.error(msg+":"+qq);
+	}
+	finally{
+	    Helper.databaseDisconnect(pstmt, rs);
+	    UnoConnect.databaseDisconnect(con);
+	}
+	return msg;
+    }		    
 
-
-     */
 }

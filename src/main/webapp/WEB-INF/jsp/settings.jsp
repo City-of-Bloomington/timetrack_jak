@@ -16,14 +16,15 @@
 		<li><a href="<s:property value='#application.url'/>accrual.action">Accrual Types</a></li>
 		<li><a href="<s:property value='#application.url'/>accrualWarning.action">Accrual Warnings </a></li>
 		<li><a href="<s:property value='#application.url'/>contribute.action"">Earn Code Accraul Contributers</a></li>
-		<li><a href="<s:property value='#application.url'/>annuance.action">Annuancements </a></li>		
+		<li><a href="<s:property value='#application.url'/>empAccrual.action">Employee Accruals</a></li>
+		<li><a href="<s:property value='#application.url'/>annuance.action">Annuancements (Not used)</a></li>		
 		<li><a href="<s:property value='#application.url'/>location.action">Locations</a></li>				
 		<li><a href="<s:property value='#application.url'/>benefitGroup.action">Benefit Groups</a></li>
 		<li><a href="<s:property value='#application.url'/>department.action">Departments</a></li>
 		<li><a href="<s:property value='#application.url'/>altPayPeriodGroup.action">Alt Pay Periods Groups</a></li>		
 		<li><a href="<s:property value='#application.url'/>employee.action">New Employee</a></li>
 		<li><a href="<s:property value='#application.url'/>terminate.action">Employee Termination</a></li>				
-		<li><a href="<s:property value='#application.url'/>empAccrual.action">Employee Accruals</a></li>
+
 		<li><a href="<s:property value='#application.url'/>groupLocation.action">Group Locations</a></li>
 		<li><a href="<s:property value='#application.url'/>group_leave.action">Group Leave Setting</a></li>
 		<li><a href="<s:property value='#application.url'/>leave_receiver.action">Group Approved Leave Receiver</a></li>		
@@ -43,7 +44,8 @@
 		<li><a href="<s:property value='#application.url'/>salaryGroup.action">Salary Groups</a></li>
 		<li><a href="<s:property value='#application.url'/>serviceKey.action">Service Keys</a></li>				
 		<li><a href="<s:property value='#application.url'/>shift.action">Shift Time Rounding</a></li>				
-		<li><a href="<s:property value='#application.url'/>node.action">Workflow Actions</a></li>
+		<li><a href="<s:property value='#application.url'/>node.action">Workflow Nodes (Actions)</a></li>
+		<li><a href="<s:property value='#application.url'/>workflow.action">Workflows</a></li>		
 		<li><a href="<s:property value='#application.url'/>activeEmployees.action">Multi Job Emp Termination (Reguire Temination Manager)</a></li>
 	    </ul>
 	    <h2>Interventions</h2>
@@ -72,10 +74,9 @@
 		<li><a href="<s:property value='#application.url'/>lookup.action">Lookup employee time entries</a></li>				
 		<li><a href="<s:property value='#application.url'/>notificationSchedule.action?action=logs">Recent Automated Notification logs</a></li>
 		<li><a href="<s:property value='#application.url'/>inform.action?action=logs">Email Logs (By Group Managers)</a></li>
-		<li><a href="<s:property value='#application.url'/>timeBlockLog.action">Time Entry History</a></li>
 		<li><a href="<s:property value='#application.url'/>termNotificationLogs.action">Employee Termination notification Logs</a></li>
 		<li><a href="<s:property value='#application.url'/>part_time_email_logs.action">Part Time Warning Email Logs</a></li>		
-		<li><a href="<s:property value='#application.url'/>timeBlockLog.action">Time Active Users (Email list)</a></li>
+		<li><a href="<s:property value='#application.url'/>timeBlockLog.action">Time Block Entry Search</a></li>
 		
 	    </ul>
 	</div>

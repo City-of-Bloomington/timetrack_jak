@@ -1,6 +1,6 @@
 <%@  include file="header.jsp" %>
 <div class="internal-page">
-    <h1> Email Logs</h1>
+    <h1> Inform Email Logs</h1>
     <s:if test="hasErrors()">
 	<s:set var="errors" value="errors" />
 	<%@ include file="errors.jsp" %>		
@@ -51,7 +51,6 @@
 		    <th>Send Errors</th>
 		</tr>
 	    </thead>
-	    
 	    <tbody>
 		<s:iterator var="one" value="emailLogs">
 		    <tr>

@@ -13,8 +13,7 @@
 	</s:if>
 	<div class="width-one-half">	
 	    <ul>
-		<li>Select the last day of pay period last day of work</li>
-		<li>Add Last Day of Work</li>
+		<li>Select the last day of work</li>
 		<li>Select the jobs you want to terminate. Make sure they end on the same 'Last Day of work'</li>
 		<li>Click Next to terminate the selected job(s).</li>
 	    </ul>
@@ -37,12 +36,6 @@
 		    </div>
 		</div>
 	    </div>
-	    <!-- 
-	    <div class="form-group">
-		<label>Last Pay Period Ending Date</label>
-		<s:select name="last_pay_period_date" value="%{last_pay_period_date}" list="payPeriods" listKey="endDate" listValue="endDate" headerKey="-1" headerValue="Pick End Date" required="required" />
-	    </div>
-	    -->
 	</div>
 	<s:if test="hasJobs()">
 	    <table class="width-full">

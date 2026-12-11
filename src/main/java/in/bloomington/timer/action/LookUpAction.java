@@ -111,6 +111,16 @@ public class LookUpAction extends TopAction{
 	}
 	return pay_period_id;
     }
+    public String getWeek1DateRange(){
+	if(payPeriod == null)
+	    getPayPeriod();
+	return payPeriod.getWeek1DateRange();
+    }
+    public String getWeek2DateRange(){
+	if(payPeriod == null)
+	    getPayPeriod();
+	return payPeriod.getWeek2DateRange();
+    }    
     @StrutsParameter(depth=2)
     public List<PayPeriod> getPayPeriods(){
 	if(payPeriods == null){

@@ -63,8 +63,8 @@
       <result name="error">/WEB-INF/jsp/inform.jsp</result>
       <result name="success">/WEB-INF/jsp/inform.jsp</result>
       <result name="informSuccess">/WEB-INF/jsp/informSuccess.jsp</result>
-      <result name="logs">/WEB-INF/jsp/email_logs.jsp</result>			
-    </action>		
+      <result name="logs">/WEB-INF/jsp/inform_logs.jsp</result>			
+    </action>
     <action name="type" 
 	    class="in.bloomington.timer.action.TypeAction" 
 	    method="execute">
@@ -407,6 +407,13 @@
       <result name="error">/WEB-INF/jsp/node.jsp</result>
       <result name="success">/WEB-INF/jsp/node.jsp</result>
     </action>
+    <action name="workflow" 
+	    class="in.bloomington.timer.action.WorkflowAction" 
+	    method="execute">
+      <result name="input">/WEB-INF/jsp/workflow.jsp</result>		
+      <result name="error">/WEB-INF/jsp/workflow.jsp</result>
+      <result name="success">/WEB-INF/jsp/workflow.jsp</result>
+    </action>    
     <action name="position" 
 	    class="in.bloomington.timer.action.PositionAction" 
 	    method="execute">

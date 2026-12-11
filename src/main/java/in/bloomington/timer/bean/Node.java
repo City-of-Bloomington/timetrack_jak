@@ -230,7 +230,7 @@ public class Node extends Type{
 	PreparedStatement pstmt = null;
 	ResultSet rs = null;
 	String msg="", str="";
-	String qq = "delete workflow_nodes where id=? ";
+	String qq = "delete from workflow_nodes where id=? ";
 	logger.debug(qq);
 	con = UnoConnect.getConnection();				
 	if(con == null){

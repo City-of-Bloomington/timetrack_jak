@@ -65,6 +65,7 @@ public class ShiftTimeAction extends TopAction{
 	    }
 	}
 	else if(action.startsWith("Process")){
+	    shift.doSelect();
 	    getUser();
 	    shift.setAdded_by_id(user.getId());
 	    back = shift.doProcess();
@@ -115,6 +116,37 @@ public class ShiftTimeAction extends TopAction{
 	    department_id = val;
 	}
     }
+    public String getId_compound(){
+	return shift.getId_compound();
+    }
+    public String getStartTime(){
+	return shift.getStartTime();
+    }
+    public String getEndTime(){
+	return shift.getEndTime();
+    }
+    public String getHours(){
+	return shift.getHours();
+    }
+    public String getAmount(){
+	return shift.getAmount();
+    }
+    public String getDate(){
+	return "";
+    }
+    public String getDates(){
+	return shift.getDates();
+    }
+    public String getAddedTime(){
+	return shift.getAddedTime();
+    }
+    public Employee getAddedBy(){
+	return shift.getAddedBy();
+    }
+    public boolean getProcessed(){
+	return shift.getProcessed();
+    }
+    
     public boolean hasDepartment(){
 	return !department_id.isEmpty();
     }
@@ -131,9 +163,7 @@ public class ShiftTimeAction extends TopAction{
     public String getShiftsTitle(){
 	return shiftsTitle;
     }
-    public String getDate(){
-	return "";
-    }
+
     @StrutsParameter(depth=1)
     public void setAction2(String val){
 	if(val != null && !val.isEmpty())		

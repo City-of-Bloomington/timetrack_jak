@@ -35,8 +35,9 @@
   		<label for="work_date">Work Date (for previous employees)</label>
 		<s:textfield name="workingDate" value="%{workingDate}" id="work_date" size="20" />
   	    </div>	    
-
-  	    <s:submit name="action" type="button" value="Change" class="button"/></dd>
+	    <div class="button-group">	    
+  		<s:submit name="action" type="button" value="Change" class="button"/>
+	    </div>
     </div>
 	</s:form>
 </div>

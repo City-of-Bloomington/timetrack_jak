@@ -286,15 +286,20 @@ public class PayPeriod implements Serializable{
 	if(daysFromStart < 7) return true;
 	return false;
     }
-    public int findDateDiffWithDate(String date){
+    public int findDateDiffWithDate(String date2){
 	int days = 0;
-	DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
-	LocalDate pp_start = LocalDate.parse(start_date, dateFormatter);
-	LocalDate in_date = LocalDate.parse(date, dateFormatter);	
-	//Period period = Period.between(pp_start, in_date);
-	//days = period.getDays();
+	String date = date2.trim();
+	DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+	DateTimeFormatter dateFormatter2 = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+	LocalDate pp_start = LocalDate.parse(start_date, dateFormatter2);
+	LocalDate in_date = null;
+	if(date.indexOf("-") > 0){
+	    in_date = LocalDate.parse(date, dateFormatter);	
+	}
+	else{
+	    in_date = LocalDate.parse(date, dateFormatter2);	
+	}
 	days = (int)ChronoUnit.DAYS.between(pp_start, in_date);
-
 	return days;
     }
     //

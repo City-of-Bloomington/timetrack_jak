@@ -29,7 +29,7 @@ public class TermManagerAction extends TopAction{
     List<Department> departments = null;
     TermManager manager = null;
     List<TermManager> managers = null;
-		
+    String department_id = "", type="activeOnly";
     public String execute(){
 	String ret = SUCCESS;
 	String back = canProceed("termManager.action");
@@ -44,6 +44,7 @@ public class TermManagerAction extends TopAction{
 	    }
 	    else{
 		addMessage("Saved Successfully");
+		id = manager.getId();
 	    }
 	}				
 	else if(action.startsWith("Save")){
@@ -55,6 +56,17 @@ public class TermManagerAction extends TopAction{
 		addMessage("Updated Successfully");
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = manager.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);
+	    }
+	    else{
+		addMessage("Deleted Successfully");
+		id = "";
+		manager = new TermManager();
+	    }
+	}	
 	else{		
 	    if(!id.isEmpty()){
 		back = manager.doSelect();
@@ -64,6 +76,21 @@ public class TermManagerAction extends TopAction{
 	    }
 	}
 	return ret;
+    }
+    public String getDepartment_id(){
+	if(department_id.isEmpty()){
+	    department_id = manager.getDepartment_id();
+	}
+	return department_id;
+    }
+    public String getEmpName(){
+	return manager.getEmpName();
+    }
+    public String getEmployee_id(){
+	return manager.getEmployee_id();
+    }
+    public boolean getInactive(){
+	return manager.getInactive();
     }
     @StrutsParameter(depth=2)
     public TermManager getManager(){
@@ -110,7 +137,6 @@ public class TermManagerAction extends TopAction{
     public List<TermManager> getManagers(){
 	if(managers == null){
 	    TermManagerList tl = new TermManagerList();
-	    // tl.setActiveOnly();
 	    String back = tl.find();
 	    if(back.isEmpty()){
 		List<TermManager> ones = tl.getManagers();

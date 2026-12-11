@@ -288,6 +288,136 @@ public class TerminateJobAction extends TopAction{
 	    term = val;
 	}
     }
+    public String getSubmitted_by_id(){
+	return term.getSubmitted_by_id();
+    }
+    public String getEmployee_id(){
+	return term.getEmployee_id();
+    }
+    public String getEmail(){
+	return term.getEmail();
+    }
+    public String getFull_name(){
+	return term.getFull_name();
+    }
+    public String getEmployment_type(){
+	return term.getEmployment_type();
+    }
+    public String getDate_of_birth(){
+	return term.getDate_of_birth();
+    }
+    public boolean isStarted(){
+	return term.isStarted();
+    }
+    public boolean isPartialTermination(){
+	return term.isPartialTermination();
+    }
+    public String getEmployee_number(){
+	return term.getEmployee().getEmployee_number();
+    }
+    public Department getDepartment(){
+	return term.getDepartment();
+    }
+    public boolean hasJobTerms(){
+	return term.hasJobTerms();
+    }
+    public List<JobTerminate> getJobTerms(){
+	return term.getJobTerms();
+    }
+    public String getEmp_address(){
+	return term.getEmp_address();
+    }
+    public String getEmp_city(){
+	return term.getEmp_city();
+    }
+    public String getEmp_state(){
+	return term.getEmp_state();
+    }
+    public String getEmp_zip(){
+	return term.getEmp_zip();
+    }
+    public String getEmp_phone(){
+	return term.getEmp_phone();
+    }
+    public String getEmp_alt_phone(){
+	return term.getEmp_alt_phone();
+    }
+    public String getPersonal_email(){
+	return term.getPersonal_email();
+    }
+    public String getTermination_type(){
+	return term.getTermination_type();
+    }
+    public String getEmail_account_action(){
+	return term.getEmail_account_action();
+    }
+    public String getForward_email(){
+	return term.getForward_email();
+    }
+    public String getForward_email2(){
+	return term.getForward_email2();
+    }
+    public String getForward_email3(){
+	return term.getForward_email3();
+    }
+    public String getForward_email4(){
+	return term.getForward_email4();
+    }
+    public String getForward_days_cnt(){
+	return term.getForward_days_cnt();
+    }
+    public String getDrive_action(){
+	return term.getDrive_action();
+    }
+    public String getDrive_to_person_email(){
+	return term.getDrive_to_person_email();
+    }
+    public String getDrive_to_shared_email(){
+	return term.getDrive_to_shared_email();
+    }
+    public String getDrive_to_shared_email2(){
+	return term.getDrive_to_shared_email2();
+    }
+    public String getDrive_to_shared_email3(){
+	return term.getDrive_to_shared_email3();
+    }
+    public String getDrive_to_shared_email4(){
+	return term.getDrive_to_shared_email4();
+    }
+    public String getCalendar_action(){
+	return term.getCalendar_action();
+    }
+    public String getCalendar_to_email(){
+	return term.getCalendar_to_email();
+    }
+    public String getZoom_action(){
+	return term.getZoom_action();
+    }
+    public String getZoom_to_email(){
+	return term.getZoom_to_email();
+    }
+    public double getPay_period_worked_hrs(){
+	return term.getPay_period_worked_hrs();
+    }
+    public double getVac_time(){
+	return term.getVac_time();
+    }
+    public double getComp_time(){
+	return term.getComp_time();
+    }
+    public double getPto(){
+	return term.getPto();
+    }
+    public String getBadge_returned(){
+	return term.getBadge_returned();
+    }
+    public String getRemarks(){
+	return term.getRemarks();
+    }
+    public boolean isReady(){
+	return term.isReady();
+    }
+    
     boolean hasOneJobOnly(){
 	findAllJobs();
 	return jobs != null && jobs.size() == 1;

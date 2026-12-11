@@ -86,8 +86,10 @@ public class TermNotificationList{
 	    }
 	    if(!department_id.isEmpty()){
 		qq += " join emp_terminations et on et.id=t.termination_id ";
+		qq += " join jobs j on j.employee_id=et.employee_id ";
+		qq += " join `groups` g on g.id=j.group_id ";
 		if(!qw.isEmpty()) qw += " and ";
-		qw += " et.department_id = ? ";		
+		qw += " g.department_id = ? ";		
 	    }
 	    if(!qw.isEmpty()){
 		qq += " where "+qw;

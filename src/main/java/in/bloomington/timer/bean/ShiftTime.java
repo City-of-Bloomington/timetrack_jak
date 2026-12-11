@@ -270,11 +270,17 @@ public class ShiftTime{
     void findDatesArray(){
 	if(datesArr == null){
 	    if(dates != null && !dates.trim().isEmpty()){
-		try{
-		    datesArr = dates.split(",");
+		if(dates.indexOf(",") > -1){
+		    try{
+			datesArr = dates.split(",");
+		    }
+		    catch(Exception ex){
+			System.err.println(ex);
+		    }
 		}
-		catch(Exception ex){
-		    System.err.println(ex);
+		else{
+		    datesArr = new String[1];
+		    datesArr[0] = dates;
 		}
 	    }
 	}
@@ -387,7 +393,7 @@ public class ShiftTime{
 	}
 	int jj=1;
 	for(JobTask job:jobs){
-	    System.err.println(jj+" emp "+job.getEmployee()+" "+job.getId());
+	    // System.err.println(jj+" emp "+job.getEmployee()+" "+job.getId());
 	    Document document = null;
 	    String document_id = "";
 	    document = new Document(job.getEmployee_id(),
@@ -401,7 +407,7 @@ public class ShiftTime{
 	    }
 	    document_id = document.getId();
 	    for(String date:datesArr){
-		System.err.println(" date "+date);
+		// System.err.println(" date "+date);
 		if(date.indexOf("-") > -1){
 		    date = Helper.changeDateFormat(date);
 		}

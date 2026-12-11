@@ -43,6 +43,7 @@ public class SalaryGroupAction extends TopAction{
 	    }
 	    else{
 		addMessage("Saved Successfully");
+		id = salaryGroup.getId();
 	    }
 	}				
 	else if(action.startsWith("Save")){
@@ -54,6 +55,17 @@ public class SalaryGroupAction extends TopAction{
 		addMessage("Saved Successfully");
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = salaryGroup.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);
+	    }
+	    else{
+		addMessage("Deleted Successfully");
+		id = "";
+		salaryGroup = new SalaryGroup();
+	    }
+	}	
 	else{		
 	    if(!id.isEmpty()){
 		back = salaryGroup.doSelect();
@@ -64,6 +76,21 @@ public class SalaryGroupAction extends TopAction{
 	}
 	return ret;
     }
+    public String getName(){
+	return salaryGroup.getName();
+    }
+    public String getDescription(){
+	return salaryGroup.getDescription();
+    }
+    public String getDefault_regular_id(){
+	return salaryGroup.getDefault_regular_id();
+    }
+    public String getExcess_culculation(){
+	return salaryGroup.getExcess_culculation();
+    }
+    public boolean getInactive(){
+	return salaryGroup.getInactive();
+    }    
     @StrutsParameter(depth=2)
     public SalaryGroup getSalaryGroup(){ 
 	if(salaryGroup == null){

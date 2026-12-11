@@ -13,7 +13,7 @@
 	    <tr>
 		<td><a href="<s:property value='#application.url' />groupShift.action?id=<s:property value='id' />">Edit</a></td>
 		<td><s:property value="group" /></td>
-		<td><s:property value="shift.info" /></td>
+		<td><s:property value="shift" /></td>
 		<td><s:property value="startDate" /></td>
 	    </tr>
 	</s:iterator>

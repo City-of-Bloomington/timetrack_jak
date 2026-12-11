@@ -282,6 +282,36 @@ public class TermManager implements java.io.Serializable{
 	}
 	return msg;
     }
+    public String doDelete(){
+	Connection con = null;
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+	String msg="", str="";
+	String qq = " delete from term_managers where id=?";
+	if(id.isEmpty()){
+	    msg = "Record id is required";
+	    return msg;
+	}
+	con = UnoConnect.getConnection();
+	if(con == null){
+	    msg = "Could not connect to DB ";
+	    return msg;
+	}
+	try{
+	    pstmt = con.prepareStatement(qq);
+	    pstmt.setString(1, id);
+	    pstmt.executeUpdate();
+	}
+	catch(Exception ex){
+	    msg += " "+ex;
+	    logger.error(msg+":"+qq);
+	}
+	finally{
+	    Helper.databaseDisconnect(pstmt, rs);
+	    UnoConnect.databaseDisconnect(con);
+	}
+	return msg;
+    }    
     /**
     create table term_managers (
     id int unsigned not null auto_increment,

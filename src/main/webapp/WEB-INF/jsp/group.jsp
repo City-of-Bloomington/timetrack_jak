@@ -65,11 +65,11 @@
 		<label>Inactive?</label>
 		<s:checkbox name="group.inactive" value="%{inactive}" fieldValue="true" />Yes
 	    </div>
-	  <div class="button-group">		    
-	    <s:if test="id == ''">
-		<s:submit name="action" type="button" value="Save" class="button"/>
-	    </s:if>
-	    <s:else>
+	    <div class="button-group">		    
+		<s:if test="id == ''">
+		    <s:submit name="action" type="button" value="Save" class="button"/>
+		</s:if>
+		<s:else>
 		    <s:submit name="action" type="button" value="Save Changes" class="button"/>
 		    
 		    <a href="<s:property value='#application.url'/>group.action" class="button">New Group</a>
@@ -79,12 +79,12 @@
 		    <s:if test="hasNoShift()">
 			<a href="<s:property value='#application.url'/>groupShift.action?group_id=<s:property value='id' />" class="button">Add Time Rounding</a>		
 		    </s:if>
-	
-	    </s:else>
-	    	</div>	
+		    
+		</s:else>
+	    </div>	
 	</div>
     </s:form>
-
+    
     <s:if test="id != ''">
 	<s:if test="hasEmployees()">
 	    <s:set var="employees" value="%{employees}" />

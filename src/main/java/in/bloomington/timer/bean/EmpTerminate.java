@@ -51,9 +51,10 @@ public class EmpTerminate{
 	calendar_to_email="",
 	zoom_action="", // Close, Transfer to
 	zoom_to_email="";
-    String[] badge_returned = null; //NA, Yes, No
+    String badge_returned = null; //NA, Yes, No
     String[] start_date = null;
-    double comp_time=0, vac_time=0, pto=0;
+    
+    double comp_time=0, vac_time=0, pto=0, pay_period_worked_hrs=0;
     String remarks="",submitted_by_id ="", submitted_date="";
     String other_job_titles = "";
     String recipients_informed="";
@@ -298,7 +299,13 @@ public class EmpTerminate{
     public String getEmail(){
 	return email;
     }
-    
+    public double getPay_period_worked_hrs(){
+	return pay_period_worked_hrs;
+    }
+    public void setPay_period_worked_hrs(Double val){
+	if(val != null)
+	    pay_period_worked_hrs = val;
+    }
     public String getEmail_account_action(){
 	return email_account_action;
     }
@@ -309,6 +316,10 @@ public class EmpTerminate{
     public String getForward_days_cnt(){
 	return forward_days_cnt;
     }
+    public String getBadge_returned(){
+	return badge_returned;
+    }
+	
     /**
     public boolean getSuspension(){
 	return !suspension.isEmpty();
@@ -426,7 +437,10 @@ public class EmpTerminate{
     public boolean hasEmail(){
 	return !email.isEmpty();
     }
-    
+    public void setBadge_returned(String val){
+	if(val != null)
+	    badge_returned = val;
+    }
     public String getPhones(){
 	String ret = emp_phone;
 	if(!emp_alt_phone.isEmpty()){
@@ -1612,14 +1626,15 @@ where id = ?
 	    pstmt.executeUpdate();
 	    if(badge_returned != null){
 		pstmt2 = con.prepareStatement(qq2);
-		for(String str:badge_returned){
-		    if(str.indexOf("_") > -1){
-			String[] vals = str.split("_");
-			pstmt2.setString(1, vals[1]);
-			pstmt2.setString(2, vals[0]);
-			pstmt2.executeUpdate();
-		    }
+		if(badge_returned.indexOf("_") > 0){
+		    String[] vals = badge_returned.split("_");
+		    pstmt2.setString(1, vals[1]);
+		    pstmt2.setString(2, vals[0]);
 		}
+		else{
+		    pstmt2.setString(1, badge_returned);
+		}
+		pstmt2.executeUpdate();
 	    }
 	    if(start_date != null){
 		pstmt3 = con.prepareStatement(qq3);

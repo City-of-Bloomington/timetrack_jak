@@ -45,6 +45,7 @@ public class ShiftDifferentialAction extends TopAction{
 	    }
 	    else{
 		addMessage("Save Successfully");
+		id = code.getId();
 	    }	    
 	}
 	else if(action.equals("Save")){ //update
@@ -64,6 +65,7 @@ public class ShiftDifferentialAction extends TopAction{
 	    }
 	    else{
 		id = "";
+		code = new ShiftDiffCode();
 		addMessage("Delete Successfully");
 	    }
 	    
@@ -92,6 +94,15 @@ public class ShiftDifferentialAction extends TopAction{
 	if(val != null)
 	    id = val;
     }
+    public String getId(){
+	return id;
+    }
+    public String getName(){
+	return code.getName();
+    }
+    public String getNwName(){
+	return code.getNwName();
+    }    
     @StrutsParameter(depth=2)
     public ShiftDiffCode getCode(){
 	if(code == null)

@@ -239,14 +239,6 @@ public class ActiveEmployeesAction extends TopAction{
     public boolean hasMoreThanOneGroup(){
 	return groups != null && groups.size() > 1;
     }
-    /**
-    public boolean hasTerms(){
-	if(terms == null ){
-	    findNonNotifiedTerms();
-	}
-	return terms != null && terms.size() > 0;
-    }
-    */
     @StrutsParameter(depth=2)
     public List<EmpTerminate> getTerms(){
 	return terms;

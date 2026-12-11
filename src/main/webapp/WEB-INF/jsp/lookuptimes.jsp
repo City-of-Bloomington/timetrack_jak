@@ -33,34 +33,34 @@
   </s:form>
 </div>
 <s:if test="hasDocuments()">
-    <s:set var="week1DateRange" value="payPeriod.week1DateRange" />
-  <s:set var="week2DateRange" value="payPeriod.week2DateRange" />
-  <s:iterator var="one" value="documents">		
-      <s:if test="hasDaily()">
-	  <h1><s:property value="employee" />
-	      <s:if test="isApproved()">
-		  <small class="status-tag approved">Time Approved</small>
-	      </s:if>
-	      <s:elseif test="!.isApproved()">
-		  <s:if test="!isSubmitted()"><small class="status-tag not-submitted">Time Not Submitted</small></s:if>
-		  <s:elseif test="!isApproved()"><small class="status-tag not-approved">Time Not Approved</small></s:elseif>
-	      </s:elseif>
-	      <s:elseif test="isProcessed()">
-		  <small class="status-tag processed">Payroll Approved</small>
-	      </s:elseif>
-	  </h1>
-	  <ul>
-	      <s:if test="hasAccruals()">
-		  <li>
-		      <strong>Available Accruals:</strong> <s:property value="employeeAccrualsShort" />
-		  </li>
-	      </s:if>
+    <s:set var="week1DateRange" value="week1DateRange" />
+    <s:set var="week2DateRange" value="week2DateRange" />
+    <s:iterator var="one" value="documents">
+	<s:if test="hasDaily()">
+	    <h1><s:property value="employee" />
+		<s:if test="isApproved()">
+		    <small class="status-tag approved">Time Approved</small>
+		</s:if>
+		<s:elseif test="!isApproved()">
+		    <s:if test="!isSubmitted()"><small class="status-tag not-submitted">Time Not Submitted</small></s:if>
+		    <s:elseif test="!isApproved()"><small class="status-tag not-approved">Time Not Approved</small></s:elseif>
+		</s:elseif>
+		<s:elseif test="isProcessed()">
+		    <small class="status-tag processed">Payroll Approved</small>
+		</s:elseif>
+	    </h1>
+	    <ul>
+		<s:if test="hasAccruals()">
+		    <li>
+			<strong>Available Accruals:</strong> <s:property value="employeeAccrualsShort" />
+		    </li>
+		</s:if>
 	      <s:if test="hasJob()">
 		  <li>
-		      <strong>Weekly Standard Work Hours: </strong> <s:property value="job.weekly_regular_hours" />
+		      <strong>Weekly Standard Work Hours: </strong> <s:property value="weekly_regular_hours" />
 		  </li>
 		  <li>
-		      <strong>Weekly Compt Time Earned After Hours: </strong> <s:property value="job.comp_time_weekly_hours" />
+		      <strong>Weekly Compt Time Earned After Hours: </strong> <s:property value="comp_time_weekly_hours" />
 		  </li>
 	      </s:if>
 	  </ul>
@@ -81,14 +81,14 @@
 	  </s:if>
 	  <div class="monetary-hours-tables">							
 	      <s:if test="hasTmwrpRun()">
-		  <s:if test="tmwrpRun.hasWeek1Rows()">
-		      <s:set var="rows" value="tmwrpRun.week1Rows" />
+		  <s:if test="hasWeek1Rows()">
+		      <s:set var="rows" value="week1Rows" />
 		      <s:set var="weeklyTitle" value="'Week 1 (Earn Codes)'" />
 		      <s:set var="whichWeek" value="'week-one'" />
 		      <%@ include file="weeklyTmwrp.jsp" %>
 		  </s:if>
-		  <s:if test="tmwrpRun.hasWeek2Rows()">
-		      <s:set var="rows" value="tmwrpRun.week2Rows" />
+		  <s:if test="hasWeek2Rows()">
+		      <s:set var="rows" value="week2Rows" />
 		      <s:set var="weeklyTitle" value="'Week 2 (Earn Codes)'" />
 		      <s:set var="whichWeek" value="'week-two'" />
 		      <%@ include file="weeklyTmwrp.jsp" %>

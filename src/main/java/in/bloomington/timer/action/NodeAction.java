@@ -43,7 +43,7 @@ public class NodeAction extends TopAction{
 	    }
 	    else{
 		addMessage("Saved Successfully");
-
+		id = node.getId();
 	    }
 	}				
 	else if(action.startsWith("Save")){
@@ -55,6 +55,17 @@ public class NodeAction extends TopAction{
 		addMessage("Saved Successfully");
 	    }
 	}
+	else if(action.startsWith("Delete")){
+	    back = node.doDelete();
+	    if(!back.isEmpty()){
+		addError(back);
+	    }
+	    else{
+		addMessage("Deleted Successfully");
+		id = "";
+		node =new Node();
+	    }
+	}	
 	else{		
 	    if(!id.isEmpty()){
 		back = node.doSelect();
@@ -65,6 +76,21 @@ public class NodeAction extends TopAction{
 	}
 	return ret;
     }
+    public String getName(){
+	return node.getName();
+    }
+    public String getDescription(){
+	return node.getDescription();
+    }
+    public String getAnnotation(){
+	return node.getAnnotation();
+    }
+    public boolean getManagers_only(){
+	return node.getManagers_only();
+    }
+    public boolean getInactive(){
+	return node.getInactive();
+    }    
     @StrutsParameter(depth=2)
     public Node getNode(){ 
 	if(node == null){

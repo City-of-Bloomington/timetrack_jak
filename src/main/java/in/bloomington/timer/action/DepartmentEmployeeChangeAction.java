@@ -22,7 +22,7 @@ public class DepartmentEmployeeChangeAction extends TopAction{
 
     static final long serialVersionUID = 2100L;	
     static Logger logger = LogManager.getLogger(DepartmentEmployeeChangeAction.class);
-    String emp_id="", department_id="";
+    String emp_id="", department_id="", department2_id="";
     Employee emp = null;
     List<Type> departments = null;
     DepartmentEmployee departmentEmployee = null;
@@ -48,9 +48,13 @@ public class DepartmentEmployeeChangeAction extends TopAction{
 	else{		
 	    if(!id.isEmpty()){
 		back = departmentEmployee.doSelect();
+		emp_id = departmentEmployee.getEmployee_id();
+		department_id = departmentEmployee.getDepartment_id();
+		System.err.println(" do select "+emp_id);
 		if(!back.isEmpty()){
 		    addError(back);
-		}								
+		}
+		getEmp();
 	    }
 	}
 	return ret;
@@ -69,7 +73,37 @@ public class DepartmentEmployeeChangeAction extends TopAction{
 	    departmentEmployee = val;
 	}
     }
-
+    public String getEmp_id(){
+	if(emp_id.isEmpty()){
+	    emp_id = departmentEmployee.getEmployee_id();
+	}
+	return emp_id;
+    }
+    public String getDepartment_id(){
+	return departmentEmployee.getDepartment_id();
+    }
+    public String getDepartment2_id(){
+	return departmentEmployee.getDepartment2_id();
+    }    
+    public String getNew_department_id(){
+	return departmentEmployee.getNew_department_id();
+    }
+    public Department getDepartment(){
+	Department dd = new Department(department_id);
+	dd.doSelect();
+	return dd;
+    }
+    @StrutsParameter(depth=2)
+    public Employee getEmp(){
+	if(emp == null){
+	    emp = new Employee(emp_id);	    
+	    if(!emp_id.isEmpty()){
+		emp.doSelect();
+	    }
+	}
+	return emp;
+    }
+    
     public String getDepartmentEmployeesTitle(){
 	return departmentEmployeesTitle;
     }

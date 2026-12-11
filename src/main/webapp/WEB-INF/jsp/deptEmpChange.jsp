@@ -6,41 +6,42 @@
  *
 	-->
 <div class="internal-page">
-	<s:form action="deptEmpChange" id="form_id" method="post">
-    <s:hidden name="action2" id="action2" value="" />
-    <s:hidden name="departmentEmployee.id" value="%{departmentEmployee.id}" />
-    <s:hidden name="departmentEmployee.employee_id" value="%{departmentEmployee.employee_id}" />
-    <s:hidden name="departmentEmployee.department_id" value="%{departmentEmployee.department_id}" />
-    <s:property value="%{departmentEmployee.employee.user}" />
-    <h1>Change Employee Department </h1>
-    <s:if test="hasMessages()">
-      <s:set var="messages" value="%{messages}" />
-      <%@ include file="messages.jsp" %>
-    </s:if>
-    <s:elseif test="hasErrors()">
-      <s:set var="errors" value="%{errors}" />
-      <%@ include file="errors.jsp" %>
-    </s:elseif>		
-    Note: To change the employee department pick the pay period where the
-    pay period start date will be the employee department start date. <br />
+    <s:form action="deptEmpChange" id="form_id" method="post">
+	<s:if test="hasMessages()">
+	    <s:set var="messages" value="%{messages}" />
+	    <%@ include file="messages.jsp" %>
+	</s:if>
+	<s:elseif test="hasErrors()">
+	    <s:set var="errors" value="%{errors}" />
+	    <%@ include file="errors.jsp" %>
+	</s:elseif>			
+	<s:hidden name="action2" id="action2" value="" />
+	<s:hidden name="departmentEmployee.id" value="%{id}" />
+	<s:hidden name="id" value="%{id}" />	
+	<s:hidden name="departmentEmployee.employee_id" value="%{emp_id}" />
+	<s:property value="emp" />
+	<h1>Change Employee Department </h1>
+
+	Note: To change the employee department pick the pay period where the
+	pay period start date will be the employee department start date. <br />
     Then you will need to change employee group and job using the same effective pay period. <br />
 
     <div class="width-one-half">
       <div class="form-group">
         <label>Employee</label>
-        <a href="<s:property value='#application.url' />employee.action?emp_id=<s:property value='departmentEmployee.employee_id' />" /><s:property value="%{departmentEmployee.employee}" /></a>
+        <a href="<s:property value='#application.url' />employee.action?emp_id=<s:property value='emp_id' />" /><s:property value="emp" /></a>
       </div>
       <div class="form-group">
         <label>Old Department</label>
-        <a href="<s:property value='#application.url' />department.action?id=<s:property value='departmentEmployee.department_id' />" /><s:property value="%{departmentEmployee.department}" /></a>
+        <a href="<s:property value='#application.url' />department.action?id=<s:property value='department_id' />" /><s:property value="%{department}" /></a>
       </div>
       <div class="form-group">
         <label>New Department</label>
-        <s:select name="departmentEmployee.new_department_id" value="%{departmentEmployee.new_department_id}" list="departments" listKey="id" listValue="name" headerKey="-1" headerValue="Pick Department" />
+        <s:select name="departmentEmployee.new_department_id" value="%{new_department_id}" list="departments" listKey="id" listValue="name" headerKey="-1" headerValue="Pick Department" />
       </div>
       <div class="form-group">
         <label>Secondary Department</label>
-        <s:select name="departmentEmployee.department2_id" value="%{departmentEmployee.department2_id}" list="departments" listKey="id" listValue="name" headerKey="-1" headerValue="Pick Department" />
+        <s:select name="departmentEmployee.department2_id" value="%{department2_id}" list="departments" listKey="id" listValue="name" headerKey="-1" headerValue="Pick Department" />
       </div>
       <div class="form-group">
         <label>Effective Start Date</label>

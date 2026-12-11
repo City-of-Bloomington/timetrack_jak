@@ -125,11 +125,11 @@ public class Workflow implements Serializable{
 	    id = val;
     }
     public void setNode_id (String val){
-	if(val != null)
+	if(val != null && !val.equals("-1"))
 	    node_id = val;
     }
     public void setNext_node_id (String val){
-	if(val != null)
+	if(val != null && !val.equals("-1"))
 	    next_node_id = val;
     }
 
@@ -274,7 +274,7 @@ public class Workflow implements Serializable{
 	}
 	return msg;
     }
-    String doSave(){
+    public String doSave(){
 	Connection con = null;
 	PreparedStatement pstmt = null, pstmt2=null;
 	ResultSet rs = null;
@@ -314,6 +314,27 @@ public class Workflow implements Serializable{
 	msg += doSelect();
 	return msg;
     }
+    public String doDelete(){
+	Connection con = null;
+	PreparedStatement pstmt = null, pstmt2=null;
+	ResultSet rs = null;
+	String msg="", str="";
+	String qq = " delete from workflows where id=? ";
+	try{
+	    pstmt = con.prepareStatement(qq);
+	    pstmt.setString(1, id);
+	    pstmt.executeUpdate();
+	}
+	catch(Exception ex){
+	    msg += " "+ex;
+	    logger.error(msg+":"+qq);
+	}
+	finally{
+	    Helper.databaseDisconnect(rs, pstmt, pstmt2);
+	    UnoConnect.databaseDisconnect(con);
+	}
+	return msg;
+    }
     String setParams(PreparedStatement pstmt){
 	String msg = "";
 	int jj=1;
@@ -330,7 +351,7 @@ public class Workflow implements Serializable{
 	}
 	return msg;
     }
-    String doUpdate(){
+    public String doUpdate(){
 	Connection con = null;
 	PreparedStatement pstmt = null;
 	ResultSet rs = null;

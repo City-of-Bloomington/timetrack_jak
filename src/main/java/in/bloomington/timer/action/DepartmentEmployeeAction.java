@@ -23,8 +23,8 @@ public class DepartmentEmployeeAction extends TopAction{
     static final long serialVersionUID = 2100L;	
     static Logger logger = LogManager.getLogger(DepartmentEmployeeAction.class);
     //
-    String department_id="", emp_id="";
-    Employee employee = null;
+    String department_id="", department2_id="",emp_id="";
+    Employee emp = null;
     List<Type> departments = null;
     DepartmentEmployee departmentEmployee = null;
     List<Employee> otherEmployees = null;
@@ -53,7 +53,7 @@ public class DepartmentEmployeeAction extends TopAction{
 		addError(back);
 	    }
 	    else{
-		addMessage("Saved Successfully");								
+		addMessage("Updated Successfully");								
 	    }
 	}
 	else{		
@@ -62,7 +62,8 @@ public class DepartmentEmployeeAction extends TopAction{
 		if(!back.isEmpty()){
 		    addError(back);
 		    addActionError(back);
-		}								
+		}
+		emp_id = departmentEmployee.getEmployee_id();
 	    }
 	}
 	return ret;
@@ -71,7 +72,8 @@ public class DepartmentEmployeeAction extends TopAction{
     public DepartmentEmployee getDepartmentEmployee(){ 
 	if(departmentEmployee == null){
 	    departmentEmployee = new DepartmentEmployee(id);
-	    departmentEmployee.setEmployee_id(emp_id);
+	    if(!emp_id.isEmpty())
+		departmentEmployee.setEmployee_id(emp_id);
 	}		
 	return departmentEmployee;
     }
@@ -81,10 +83,45 @@ public class DepartmentEmployeeAction extends TopAction{
 	    departmentEmployee = val;
 	}
     }
-
+    @StrutsParameter(depth=2)
+    public Employee getEmp(){
+	if(emp == null){
+	    emp = new Employee(emp_id);	    
+	    if(!emp_id.isEmpty()){
+		emp.doSelect();
+	    }
+	}
+	return emp;
+    }
+    public String getEffective_date(){
+	return departmentEmployee.getEffective_date();
+	    
+    }
+    public String getExpire_date(){
+	return departmentEmployee.getExpire_date();
+	    
+    }
+    public boolean hasExpireDate(){
+	return departmentEmployee.hasExpireDate();
+    }
     public String getDepartmentEmployeesTitle(){
 	return departmentEmployeesTitle;
     }
+    public String getEmp_id(){
+	return departmentEmployee.getEmployee_id();
+    }
+    public String getDepartment_id(){
+	department_id = departmentEmployee.getDepartment_id();
+	if(department_id.isEmpty())
+	    return "-1";
+	return department_id;
+    }
+    public String getDepartment2_id(){
+	department2_id = departmentEmployee.getDepartment2_id();
+	if(department2_id.isEmpty())
+	    return "-1";
+	return department2_id;
+    }    
     @StrutsParameter(depth=1)
     public void setAction2(String val){
 	if(val != null && !val.isEmpty())		

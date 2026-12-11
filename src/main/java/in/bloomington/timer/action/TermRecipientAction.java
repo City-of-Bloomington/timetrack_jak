@@ -43,6 +43,7 @@ public class TermRecipientAction extends TopAction{
 		addActionError(back);
 	    }
 	    else{
+		id = recipient.getId();
 		addMessage("Saved Successfully");
 	    }
 	}				
@@ -65,6 +66,8 @@ public class TermRecipientAction extends TopAction{
 	    }
 	    else{
 		addMessage("Deleted Successfully");
+		id = "";
+		recipient = new TermRecipient();
 	    }
 	}	
 	else{		
@@ -92,7 +95,13 @@ public class TermRecipientAction extends TopAction{
 	    recipient = val;
 	}
     }
-		
+
+    public String getEmail(){
+	return recipient.getEmail();
+    }
+    public String getName(){
+	return recipient.getName();
+    }    
     public String getRecipientsTitle(){
 				
 	return recipientsTitle;

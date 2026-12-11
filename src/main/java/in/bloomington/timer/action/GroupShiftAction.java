@@ -87,6 +87,15 @@ public class GroupShiftAction extends TopAction{
 	}
 	return ret;
     }
+    public String getStartDate(){
+	return groupShift.getStartDate();
+    }
+    public String getExpireDate(){
+	return groupShift.getExpireDate();
+    }
+    public boolean getInactive(){
+	return groupShift.getInactive();
+    }    
     @StrutsParameter(depth=2)     
     public GroupShift getGroupShift(){ 
 	if(groupShift == null){
@@ -101,6 +110,12 @@ public class GroupShiftAction extends TopAction{
 	if(val != null){
 	    groupShift = val;
 	}
+    }
+    public String getShift_id(){
+	return shift_id;
+    }
+    public String getGroup_id(){
+	return group_id;
     }
     public String getDepartment_id(){
 	if(department_id.isEmpty() && !group_id.isEmpty()){

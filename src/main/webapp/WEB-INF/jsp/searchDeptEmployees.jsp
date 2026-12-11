@@ -16,10 +16,10 @@
 	<div class="width-one-half">
 	    <div class="form-group">
 		<label for="employee_id">Employee ID</label>
-		<s:textfield name="deptEmpLst.employee_id" value="%{employee_id}" size="10" id="employee_id" />
+		<s:textfield name="deptEmpLst.employee_id" value="%{emp_id}" size="10" id="employee_id" />
 	    </div>			
 	    <div class="form-group">
-		<label for="employee_name">Name</label>
+		<label for="employee_name">Employee Name</label>
 		<s:textfield name="deptEmpLst.name" value="%{name}" size="30" id="employee_name" /><br />
 		(key words)
 	    </div>

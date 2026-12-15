@@ -207,13 +207,15 @@ public class TmwrpDailyAction extends TopAction{
 	    return back;
 	}	
 	empNumbers = dbl.getEmpNumbers();
-	for(Employee emp:employees){
-	    if(!empNumbers.contains(emp.getEmployee_number())){
-		if(noDataEmployees == null)
-		    noDataEmployees = new ArrayList<>();
-		noDataEmployees.add(emp);
+	if(empNumbers != null){
+	    for(Employee emp:employees){
+		if(!empNumbers.contains(emp.getEmployee_number())){
+		    if(noDataEmployees == null)
+			noDataEmployees = new ArrayList<>();
+		    noDataEmployees.add(emp);
+		}
 	    }
-	}	
+	}
 	dailyBlocks = dbl.getDailyBlocks();
 	return back;
     }

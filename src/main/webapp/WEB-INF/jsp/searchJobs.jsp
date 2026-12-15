@@ -88,8 +88,9 @@
 	    </div>			
 			
 	    <div class="button-group">
+		<s:submit name="action" type="button" value="Submit" class="button"/>		
 		<a href="<s:property value='#application.url' />jobTask.action" class="button">New Job</a>
-		<s:submit name="action" type="button" value="Submit" class="button"/>
+
 	    </div>
 	</div>
     </s:form>

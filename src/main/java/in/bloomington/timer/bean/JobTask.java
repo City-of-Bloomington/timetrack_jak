@@ -367,8 +367,27 @@ public class JobTask implements Serializable{
 	return group_id;
     }		
     public String getEmployee_number(){
+	if(employee_number.isEmpty()){
+	    getEmployee();
+	    if(employee != null)
+		employee_number = employee.getEmployee_number();
+	}
 	return employee_number;
-    }		
+    }
+    public String getId_code(){
+	getEmployee();
+	if(employee != null){
+	   return employee.getId_code();
+	}
+	return "";
+    }
+    public String getNameLastFirst(){
+	getEmployee();
+	if(employee != null){
+	   return employee.getNameLastFirst();
+	}
+	return "";
+    }	    
     public String getSalary_group_id(){
 	if(salary_group_id.isEmpty()){
 	    getSalaryGroup();

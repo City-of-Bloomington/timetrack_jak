@@ -138,11 +138,14 @@ public class MpoReport{
     public String getTotalHours(){
 	return df.format(totalHours);
     }
-    public String gettotalAmount(){
+    public String getTotalAmount(){
 	return df.format(totalAmount);
     }
     public boolean hasEntries(){
 	return entries != null && entries.size() > 0;
+    }
+    public boolean hasDaily(){
+	return hasDailyEntries();
     }
     public boolean hasDailyEntries(){
 	return dailyEntries != null && dailyEntries.size() > 0;

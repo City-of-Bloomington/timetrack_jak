@@ -9,7 +9,7 @@ response.setContentType("application/csv");
 %>
 <s:property value="jobsTitle" />,,,,
 Employee,Job Title,Salary Group,Group,ID card #,Employee NW #,Change,Effective Date
-<s:iterator var="row" value="jobs">"<s:property value='employee.nameLastFirst' />",<s:property value="position" />,<s:property value="salaryGroup" />,<s:property value="group" />,<s:property value="employee.id_code" />,<s:property value="employee.employee_number" />,,
+<s:iterator var="row" value="jobs">"<s:property value='nameLastFirst' />",<s:property value="position" />,<s:property value="salaryGroup" />,<s:property value="group" />,<s:property value="id_code" />,<s:property value="employee_number" />,,
 </s:iterator>
 	
 

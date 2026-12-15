@@ -292,7 +292,7 @@ public class EmployeeList extends CommonInc{
 		}
 		else{
 		    if(!qw.isEmpty()) qw += " and ";
-		    qw += " de.department_id=? ";
+		    qw += " de.department_id=? and de.expire_date is null ";
 		}
 		if(!pay_period_id.isEmpty()){
 		    if(!qw.isEmpty()) qw += " and ";											

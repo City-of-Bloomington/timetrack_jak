@@ -7,7 +7,7 @@
 	-->
 
 <div class="internal-page container clearfix settings">
-    <h1>Report</h1>
+    <h1>Prime Rate Report</h1>
     <s:form action="primeReport" id="form_id" method="post" >
 	<s:if test="hasErrors()">
 	    <div class="errors">

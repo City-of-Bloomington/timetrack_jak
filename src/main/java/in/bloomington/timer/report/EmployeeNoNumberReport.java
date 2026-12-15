@@ -45,15 +45,16 @@ public class EmployeeNoNumberReport{
 	PreparedStatement pstmt = null;
 	ResultSet rs = null;
 	String qq = "select distinct e.id,"+
-	    " e.first_name,"+
-	    " e.last_name,"+
+	    " e.username,"+
+	    " concat_ws(' ',e.first_name,e.last_name),"+
 	    " p.name job_title,"+
+	    " g.name group_name,"+
 	    " d.ref_id reference "+
 	    " from employees e "+
 	    " join jobs j on j.employee_id=e.id "+
 	    " join positions p on j.position_id=p.id "+
-	    " join groups g on g.id=j.group_id "+
-	    " join Departments d on g.department_id=d.id "+
+	    " join `groups` g on g.id=j.group_id "+
+	    " join departments d on g.department_id=d.id "+
 	    " where j.expire_date is null "+
 	    " and e.employee_number is null "+
 	    " and e.id not in (312) "+
@@ -76,24 +77,26 @@ public class EmployeeNoNumberReport{
 		String str3 = rs.getString(3);
 		String str4 = rs.getString(4);
 		String str5 = rs.getString(5);
+		String str6 = rs.getString(6);
 		List<String> row = new ArrayList<>();
 		row.add(str);
 		row.add(str2);
 		row.add(str3);
 		row.add(str4);
 		row.add(str5);
+		row.add(str6);
 		entries.add(row);
 		Set<Integer> deptSet = null;
-		if(str5 != null){
-		    if(str5.indexOf(",") > -1){
-			deptSet = Arrays.stream(str5.split(","))
+		if(str6 != null){
+		    if(str6.indexOf(",") > -1){
+			deptSet = Arrays.stream(str6.split(","))
 			    .map(Integer::parseInt)                           
 			    .collect(Collectors.toSet());     			
 		    }
 		    else{
 			int val = -1;
 			try{
-			    val = Integer.parseInt(str5);
+			    val = Integer.parseInt(str6);
 			}catch(Exception ee){
 			    System.err.println(ee);
 			}
@@ -137,6 +140,10 @@ public class EmployeeNoNumberReport{
 	    "etj.firstname like ? and "+
 	    "etj.lastname like ? ";	    
 	String qq2 = " update employees set employee_number = ? where id=? ";
+	if(!hasEntries()){
+	    msg = "No Entries Found ";
+	    return msg;
+	}
 	con = SingleConnect.getNwConnection();
 	if(con == null){
 	    msg = " Could not connect to DB ";

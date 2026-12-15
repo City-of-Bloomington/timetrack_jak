@@ -69,12 +69,9 @@ public class ReportPlanAction extends TopAction{
 		    }
 		}								
 	    }
-	}
-	else{
-	    getReport();
-	}
-	if(report.getType().equals("csv")){
-	    return "csv";
+	    if(report.getType().equals("csv")){
+		return "csv";
+	    }
 	}
 	return ret;
     }
@@ -98,6 +95,49 @@ public class ReportPlanAction extends TopAction{
 	}
 	return reportTitle;
     }
+    public String getType(){
+	return report.getType();
+    }
+    public int getQuarter(){
+	return report.getQuarter();
+    }
+    public int getYear(){
+	return report.getYear();
+    }    
+    public String getDate_from(){
+	return report.getDate_from();
+    }
+    public String getDate_to(){
+	return report.getDate_to();
+    }
+    public boolean hasEntries(){
+	return report.hasEntries();
+    }
+    public boolean hasDaily(){
+	return report.hasDaily();
+    }
+    @StrutsParameter(depth=3)    
+    public Map<String, List<WarpEntry>> getMapEntries(){
+	return report.getMapEntries();
+    }
+    @StrutsParameter(depth=3)   
+    public Hashtable<String, String> getHoursSums(){
+	return report.getHoursSums();
+    }
+    @StrutsParameter(depth=3)   
+    public Hashtable<String, String> getAmountsSums(){
+	return report.getAmountsSums();
+    }
+    @StrutsParameter(depth=3)   
+    public List<WarpEntry> getDailyEntries(){
+	return report.getDailyEntries();
+    }
+    public String getTotalHours(){
+	return report.getTotalHours();
+    }
+    public String getTotalAmount(){
+	return report.getTotalAmount();
+    }    
     @StrutsParameter(depth=1)
     public void setAction2(String val){
 	if(val != null && !val.isEmpty())		
@@ -118,7 +158,8 @@ public class ReportPlanAction extends TopAction{
 	    }
 	}
 	return years;
-    }		
+    }
+    
     // needed only for csv output
     public String getFileName(){
 	String filename="planning_mpo_report_"+report.getEnd_date().replace("/","_")+".csv";

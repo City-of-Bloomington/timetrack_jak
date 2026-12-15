@@ -119,7 +119,50 @@ public class ReportHandAction extends TopAction{
 	    }
 	}
 	return years;
-    }				
+    }
+    public String getType(){
+	return report.getType();
+    }
+    public int getQuarter(){
+	return report.getQuarter();
+    }
+    public int getYear(){
+	return report.getYear();
+    }    
+    public String getDate_from(){
+	return report.getDate_from();
+    }
+    public String getDate_to(){
+	return report.getDate_to();
+    }
+    public boolean hasEntries(){
+	return report.hasEntries();
+    }
+    public boolean hasDaily(){
+	return report.hasDaily();
+    }
+    @StrutsParameter(depth=3)    
+    public Map<String, List<WarpEntry>> getMapEntries(){
+	return report.getMapEntries();
+    }
+    @StrutsParameter(depth=3)   
+    public Hashtable<String, String> getHoursSums(){
+	return report.getHoursSums();
+    }
+    @StrutsParameter(depth=3)   
+    public Hashtable<String, String> getAmountsSums(){
+	return report.getAmountsSums();
+    }
+    @StrutsParameter(depth=3)   
+    public List<WarpEntry> getDailyEntries(){
+	return report.getDailyEntries();
+    }
+    public String getTotalHours(){
+	return report.getTotalHours();
+    }
+    public String getTotalAmount(){
+	return report.getTotalAmount();
+    }        
     public String getFileName(){
 	String filename="hand_mpo_report_"+report.getEnd_date().replace("/","_")+".csv";
 	return filename;

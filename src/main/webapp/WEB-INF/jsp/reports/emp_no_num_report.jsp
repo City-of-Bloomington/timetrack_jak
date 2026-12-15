@@ -32,7 +32,9 @@
 		    <tr><th>ID</th>
 			<th>Username</th>
 			<th>Full Name</th>
-			<th>Group Name</th>
+			<th>Job</th>
+			<th>Group</th>
+			<th>Department Ref</th>
 		    </tr>
 		    <s:iterator var="row" value="entries">
 			<tr>

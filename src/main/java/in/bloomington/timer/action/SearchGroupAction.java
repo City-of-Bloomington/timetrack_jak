@@ -56,6 +56,24 @@ public class SearchGroupAction extends TopAction{
 	getGrplst();
 	return ret;
     }
+    public String getName(){
+	return grplst.getName();
+    }
+    public String getDepartment_id(){
+	return grplst.getDepartment_id();
+    }
+    public String getActive_status(){
+	return grplst.getActive_status();
+    }
+    public String getPending_accrual_status(){
+	return grplst.getPending_accrual_status();
+    }
+    public String getClock_status(){
+	return grplst.getClock_status();
+    }
+    public boolean getIncludeInAutoBatch(){
+	return grplst.getIncludeInAutoBatch();
+    }    
     @StrutsParameter(depth=2)       
     public GroupList getGrplst(){ 
 	if(grplst == null){

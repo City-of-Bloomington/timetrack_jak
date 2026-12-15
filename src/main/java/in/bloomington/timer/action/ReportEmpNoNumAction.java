@@ -42,6 +42,9 @@ public class ReportEmpNoNumAction extends TopAction{
 		    entries = report.getEntries();
 		}
 	    }
+	    else{
+		addError(back);
+	    }
 	}
 	return ret;
     }

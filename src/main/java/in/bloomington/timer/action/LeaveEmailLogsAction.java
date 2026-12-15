@@ -67,8 +67,6 @@ public class LeaveEmailLogsAction extends TopAction{
     public String getLogsTitle(){
 	return logsTitle;
     }
-    /**
-       // these are in lel 
     public String getEmail_to(){
 	return lel.getEmail_to();
     }
@@ -81,7 +79,6 @@ public class LeaveEmailLogsAction extends TopAction{
     public String getDate_from(){
 	return lel.getDate_from();
     }
-    */
     @StrutsParameter(depth=1)
     public void setAction2(String val){
 	if(val != null && !val.isEmpty())		

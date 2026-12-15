@@ -158,6 +158,7 @@ public class GroupList{
     public void setIncludeFuture(){
 	include_future = true;
     }
+
     //
     // getters
     //
@@ -173,72 +174,80 @@ public class GroupList{
 	    "d.name, "+
 	    "d.description,d.ref_id,d.ldap_name,d.allow_pending_accrual,"+
 	    "d.inactive "+
-	    "from `groups` g join departments d on d.id=g.department_id ";							
+	    "from `groups` g join departments d on d.id=g.department_id ";
 				
 	String qw = "";
-	if(!department_ids.isEmpty()){
-	    if(!qw.isEmpty()) qw += " and ";						
-	    qw += "g.department_id in ("+department_ids+") ";
-	}
-	if(!dept_ref_id.isEmpty()){
-	    if(!qw.isEmpty()) qw += " and ";						
-	    qw += " find_in_set (?, d.ref_id) and d.ref_id is not null";
-	}				
-	if(!name.isEmpty()){
-	    if(!qw.isEmpty()) qw += " and ";						
-	    qw += "g.name like ? ";
-	}
-	if(!job_name.isEmpty()){
-	    qq += " join jobs j on j.group_id=g.id join positions p on p.id = j.position_id ";
-	    if(!qw.isEmpty()) qw += " and ";						
-	    qw += "p.name like ? ";
-	}
-	if(clock_time_required){
+	if(!id.isEmpty()){
 	    if(!qw.isEmpty()) qw += " and ";
-	    qw += " g.clock_time_required is not null ";
+	    qw += "g.id = ? ";
 	}
-	else if(clock_time_not_required){
-	    if(!qw.isEmpty()) qw += " and ";
-	    qw += " g.clock_time_required is null ";
+	else{
+	     if(!department_ids.isEmpty()){
+		 if(!qw.isEmpty()) qw += " and ";
+		 qw += "g.department_id in ("+department_ids+") ";
+	     }
+	     if(!dept_ref_id.isEmpty()){
+		 if(!qw.isEmpty()) qw += " and ";						
+		 qw += " find_in_set (?, d.ref_id) and d.ref_id is not null";
+	     }
+	     
+	     if(!name.isEmpty()){
+		 if(!qw.isEmpty()) qw += " and ";						
+		 qw += "g.name like ? ";
+	     }
+	     if(!job_name.isEmpty()){
+		 qq += " join jobs j on j.group_id=g.id join positions p on p.id = j.position_id ";
+		 if(!qw.isEmpty()) qw += " and ";						
+		 qw += "p.name like ? ";
+	     }
+	     if(clock_time_required){
+		 if(!qw.isEmpty()) qw += " and ";
+		 qw += " g.clock_time_required is not null ";
+	     }
+	     else if(clock_time_not_required){
+		 if(!qw.isEmpty()) qw += " and ";
+		 qw += " g.clock_time_required is null ";
+	     }
+	     if(include_in_auto_batch){
+		 if(!qw.isEmpty()) qw += " and ";
+		 qw += " g.include_in_auto_batch is not null ";
+	     }
+	     
+	     if(!employee_id.isEmpty()
+		|| include_future
+		|| !pay_period_id.isEmpty()){
+		 qq += " join jobs j on j.group_id = g.id ";
+		 if(!employee_id.isEmpty()){
+		     if(!qw.isEmpty()) qw += " and ";
+		     qw +=	" j.employee_id=?";
+		 }
+		 if(active_only){
+		     if(!qw.isEmpty()) qw += " and ";
+		     qw += " j.inactive is null ";
+		 }
+		 if(include_future){
+		     if(!qw.isEmpty()) qw += " and ";
+		     qw +=	" (j.expire_date is null or j.expire_date >= curdate())";
+		 }
+		 else if(!pay_period_id.isEmpty()){
+		     qq += ", pay_periods pp ";
+		     if(!qw.isEmpty()) qw += " and ";										
+		     qw +=	" j.effective_date <= pp.start_date and (j.expire_date is null or j.expire_date > pp.start_date) and pp.id=? ";
+		 }
+	     }
+	     if(active_only){
+		 if(!qw.isEmpty()) qw += " and ";
+		 qw += " g.inactive is null ";
+	     }
+	     if(allowed){
+		 if(!qw.isEmpty()) qw += " and ";
+		 qw += " g.allow_pending_accrual is not null ";
+	     }
+	     if(not_allowed){
+		 if(!qw.isEmpty()) qw += " and ";
+		 qw += " g.allow_pending_accrual is null ";
+	     }
 	}
-	if(include_in_auto_batch){
-	    if(!qw.isEmpty()) qw += " and ";
-	    qw += " g.include_in_auto_batch is not null ";
-	}	
-	if(!employee_id.isEmpty()
-	   || include_future
-	   || !pay_period_id.isEmpty()){
-	    qq += " join jobs j on j.group_id = g.id ";
-	    if(!employee_id.isEmpty()){
-		if(!qw.isEmpty()) qw += " and ";
-		qw +=	" j.employee_id=?";
-	    }
-	    if(active_only){
-		if(!qw.isEmpty()) qw += " and ";
-		qw += " j.inactive is null ";
-	    }
-	    if(include_future){
-		if(!qw.isEmpty()) qw += " and ";
-		qw +=	" (j.expire_date is null or j.expire_date >= curdate())";
-	    }
-	    else if(!pay_period_id.isEmpty()){
-		qq += ", pay_periods pp ";
-		if(!qw.isEmpty()) qw += " and ";										
-		qw +=	" j.effective_date <= pp.start_date and (j.expire_date is null or j.expire_date > pp.start_date) and pp.id=? ";
-	    }
-	}
-	if(active_only){
-	    if(!qw.isEmpty()) qw += " and ";
-	    qw += " g.inactive is null ";
-	}
-	if(allowed){
-	    if(!qw.isEmpty()) qw += " and ";
-	    qw += " g.allow_pending_accrual is not null ";
-	}
-	if(not_allowed){
-	    if(!qw.isEmpty()) qw += " and ";
-	    qw += " g.allow_pending_accrual is null ";
-	}				
 	if(!qw.isEmpty()){
 	    qq += " where "+qw;
 	}
@@ -253,24 +262,26 @@ public class GroupList{
 	try{
 	    pstmt = con.prepareStatement(qq);
 	    int jj=1;
-	    if(!department_ids.isEmpty()){
-
+	    if(!id.isEmpty()){
+		pstmt.setString(jj++, id);
 	    }
-	    if(!dept_ref_id.isEmpty()){
-		pstmt.setString(jj++, dept_ref_id);
+	    else{
+		if(!dept_ref_id.isEmpty()){
+		    pstmt.setString(jj++, dept_ref_id);
+		}
+		if(!name.isEmpty()){
+		    pstmt.setString(jj++, "%"+name+"%");
+		}
+		if(!job_name.isEmpty()){
+		    pstmt.setString(jj++, job_name);
+		}						
+		if(!employee_id.isEmpty()){
+		    pstmt.setString(jj++, employee_id);
+		}
+		if(!include_future && !pay_period_id.isEmpty()){
+		    pstmt.setString(jj++, pay_period_id);
+		}
 	    }
-	    if(!name.isEmpty()){
-		pstmt.setString(jj++, "%"+name+"%");
-	    }
-	    if(!job_name.isEmpty()){
-		pstmt.setString(jj++, job_name);
-	    }						
-	    if(!employee_id.isEmpty()){
-		pstmt.setString(jj++, employee_id);
-	    }
-	    if(!include_future && !pay_period_id.isEmpty()){
-		pstmt.setString(jj++, pay_period_id);
-	    }	    
 	    rs = pstmt.executeQuery();
 	    while(rs.next()){
 		if(groups == null)

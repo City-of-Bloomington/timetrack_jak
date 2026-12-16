@@ -19,7 +19,7 @@ import org.apache.struts2.action.ServletContextAware;
 import org.apache.struts2.interceptor.parameter.StrutsParameter;
 import in.bloomington.timer.list.*;
 import in.bloomington.timer.bean.*;
-import in.bloomington.timer.*;
+import in.bloomington.timer.handler.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

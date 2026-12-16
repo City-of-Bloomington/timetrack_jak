@@ -18,7 +18,7 @@ import in.bloomington.timer.bean.*;
 import in.bloomington.timer.list.*;
 import in.bloomington.timer.util.*;
 import in.bloomington.timer.timewarp.*;
-import in.bloomington.timer.HandleShiftDifferential;
+import in.bloomington.timer.handler.HandleShiftDifferential;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

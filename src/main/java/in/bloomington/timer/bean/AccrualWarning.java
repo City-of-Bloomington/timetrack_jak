@@ -8,7 +8,6 @@ import java.sql.*;
 import java.util.List;
 import javax.naming.*;
 import javax.naming.directory.*;
-import in.bloomington.timer.*;
 import in.bloomington.timer.util.*;
 import in.bloomington.timer.list.*;
 import org.apache.logging.log4j.LogManager;

@@ -36,7 +36,7 @@ public class BenefitSalaryRefList{
 	PreparedStatement pstmt = null;
 	ResultSet rs = null;
 	Connection con = UnoConnect.getConnection();
-	String qq = "select t.id,t.benefit_name,t.salary_group_id from benefit_salary_ref t ";
+	String qq = "select t.id,t.benefit_name,t.salary_group_id from benefit_group_refs t ";
 				
 	if(con == null){
 	    back = "Could not connect to DB";

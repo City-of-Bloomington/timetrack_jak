@@ -18,7 +18,8 @@ import org.apache.struts2.interceptor.parameter.StrutsParameter;
 import in.bloomington.timer.list.*;
 import in.bloomington.timer.bean.*;
 import in.bloomington.timer.util.*;
-import in.bloomington.timer.*;
+import in.bloomington.timer.schedule.*;
+import in.bloomington.timer.handler.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -118,6 +119,12 @@ public class AccrualScheduleAction extends TopAction{
 	return accrualSchedulesTitle;
     }
 
+    public String getDept_ref_id(){
+	if(dept_ref_id.isEmpty()){
+	    return "-1";
+	}
+	return dept_ref_id;
+    }
     @StrutsParameter(depth=1)   
     public void setAction2(String val){
 	if(val != null && !val.isEmpty())		

@@ -15,7 +15,6 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.annotation.WebServlet;
 import java.util.ArrayList;
 import java.util.List;
-import in.bloomington.timer.*;
 import in.bloomington.timer.bean.*;
 import in.bloomington.timer.list.*;
 import org.apache.logging.log4j.LogManager;

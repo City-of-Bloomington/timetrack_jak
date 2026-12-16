@@ -15,9 +15,6 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.temporal.ChronoUnit;
 
-import javax.naming.*;
-import javax.naming.directory.*;
-import in.bloomington.timer.*;
 import in.bloomington.timer.util.*;
 import in.bloomington.timer.list.*;
 import org.apache.logging.log4j.LogManager;

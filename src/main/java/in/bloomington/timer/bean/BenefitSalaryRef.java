@@ -7,7 +7,6 @@ package in.bloomington.timer.bean;
 import java.sql.*;
 import javax.naming.*;
 import javax.naming.directory.*;
-import in.bloomington.timer.*;
 import in.bloomington.timer.util.*;
 import in.bloomington.timer.list.*;
 import org.apache.logging.log4j.LogManager;
@@ -89,7 +88,7 @@ public class BenefitSalaryRef{
 	PreparedStatement pstmt = null;
 	ResultSet rs = null;
 	String qq = "select id,benefit_name, salary_group_id "+
-	    "from benefit_salary_ref where id=?";
+	    "from benefit_group_refs where id=?";
 	con = UnoConnect.getConnection();
 	if(con == null){
 	    back = "Could not connect to DB";
@@ -123,7 +122,7 @@ public class BenefitSalaryRef{
 	PreparedStatement pstmt = null, pstmt2=null;
 	ResultSet rs = null;
 	String msg="", str="";
-	String qq = " insert into benefit_salary_ref values(0,?,?)";
+	String qq = " insert into benefit_group_refs values(0,?,?)";
 	if(benefit_name.equals("")){
 	    msg = "benefit name is required";
 	    return msg;
@@ -162,7 +161,7 @@ public class BenefitSalaryRef{
 	PreparedStatement pstmt = null;
 	ResultSet rs = null;
 	String msg="", str="";
-	String qq = " update benefit_salary_ref set benefit_name=?, salary_group_id=? where id=?";
+	String qq = " update benefit_group_refs set benefit_name=?, salary_group_id=? where id=?";
 	if(benefit_name.equals("")){
 	    msg = "benefit name is required";
 	    return msg;

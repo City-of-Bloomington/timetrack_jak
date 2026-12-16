@@ -13,7 +13,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import in.bloomington.timer.util.*;
 import in.bloomington.timer.list.*;
-import in.bloomington.timer.*;
 
 
 public class TimeBlockLog extends Block{

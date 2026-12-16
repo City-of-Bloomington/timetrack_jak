@@ -6,7 +6,6 @@ package in.bloomington.timer.bean;
  */
 import java.util.List;
 import java.sql.*;
-import in.bloomington.timer.*;
 import in.bloomington.timer.util.*;
 import in.bloomington.timer.list.*;
 import org.apache.logging.log4j.LogManager;

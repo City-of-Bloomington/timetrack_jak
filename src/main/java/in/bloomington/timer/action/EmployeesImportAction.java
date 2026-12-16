@@ -15,7 +15,7 @@ import org.apache.struts2.action.SessionAware;
 import org.apache.struts2.action.ServletContextAware;
 import org.apache.struts2.interceptor.parameter.StrutsParameter;
 import in.bloomington.timer.bean.RollBack;
-import in.bloomington.timer.*;
+import in.bloomington.timer.schedule.*;
 import in.bloomington.timer.action.TopAction;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

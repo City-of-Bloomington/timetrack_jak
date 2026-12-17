@@ -8,6 +8,7 @@
 	<s:else>
 	    <h1>Edit Location: <s:property value="name" /></h1>
 	    <s:hidden name="location.id" value="%{id}" />
+	    <s:hidden name="id" value="%{id}" />	    
 	</s:else>
 	
 	<p>The ip addresses locations are needed for employees using badge reader and Lat/Long are needed for Geo Location login.</p>
@@ -46,23 +47,17 @@
 	    <div class="form-group">
 		<label>Acceptable Radius</label>
 		<s:textfield name="location.radius" value="%{radius}" rows="10" maxlength="10" />
-	    </div>			
-	    <s:if test="id == ''">
-		<s:submit name="action" accrual="button" value="Save" class="button"/>
-	    </s:if>
-	    <s:else>
-		<s:submit name="action" accrual="button" value="Save Changes" class="button"/>
-		<s:submit name="action" accrual="button" value="Delete" class="button"/>				
-	    </s:else>
-
-	</div>
-    </s:form>
-    <s:form action="location" id="form_id2" method="post" >
-	<div class="width-one-half">
-	    <div class="form-group">
-
 	    </div>
- 	    <s:submit name="action" accrual="button" value="Refresh List" class="button"/>	    
+	    <div class="button-group">    	    
+		<s:if test="id == ''">
+		    <s:submit name="action" accrual="button" value="Save" class="button"/>
+		</s:if>
+		<s:else>
+		    <s:submit name="action" accrual="button" value="Save Changes" class="button"/>
+		    <s:submit name="action" accrual="button" value="Delete" class="button"/>
+ 		    <s:submit name="action" accrual="button" value="Refresh List" class="button"/>	 		    
+		</s:else>
+	    </div>
 	</div>
     </s:form>
     <s:if test="locations != null">

@@ -37,6 +37,7 @@ public class TimeClock{
     String ip = ""; // for debug;
     TimeBlock timeBlock = new TimeBlock();
     boolean hasClockIn = false;
+    double user_lat=0,user_long = 0;
     //
     public TimeClock() {
 
@@ -362,7 +363,20 @@ public class TimeClock{
 	findJobs();
 	return jobs;
     }
-
+    public void setUser_lat(Double val){
+	if(val != null)
+	    user_lat = val;
+    }
+    public void setUser_long(Double val){
+	if(val != null)
+	    user_long = val;
+    }
+    public double getUser_lat(){
+	return user_lat;
+    }
+    public double getUser_long(){
+	return user_long;
+    }    
     public Employee getEmployee() {
 	if (employee == null && (!id_code.isEmpty() || !employee_id.isEmpty())) {
 	    //

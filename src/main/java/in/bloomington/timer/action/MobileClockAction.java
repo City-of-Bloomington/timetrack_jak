@@ -45,7 +45,7 @@ public class MobileClockAction extends TopAction{
     double user_lat = 0, user_long=0;
     //
     List<Location> locations = null;
-    TimeClock mobileClock = null;
+    TimeClock mobile = null;
     String timeClocksTitle = "Mobile Clock Data";
     String document_id="", date="";
     String location_id="";
@@ -53,7 +53,7 @@ public class MobileClockAction extends TopAction{
     public String execute(){
 	String ret = SUCCESS;
 	String back = doPrepare("mobile.action");
-	getMobileClock();
+	getMobile();
 	if(!action.isEmpty()){
 	    if(action.equals("checkLocation")){
 		if(isWithinLocation()){
@@ -76,23 +76,22 @@ public class MobileClockAction extends TopAction{
 	    else if(action.equals("Next")){
 		getEmployee();
 		if(employee != null){
-		    getMobileClock();
-		    mobileClock.setEmployee(employee);
-		    mobileClock.setLocation_id(location_id);
-		    mobileClock.setTime(Helper.getCurrentTime());
-		    boolean hasClockIn = mobileClock.hasClockIn();
+		    mobile.setEmployee(employee);
+		    mobile.setLocation_id(location_id);
+		    mobile.setTime(Helper.getCurrentTime());
+		    boolean hasClockIn = mobile.hasClockIn();
 		    if(!hasClockIn){
-			if(mobileClock.hasMultipleJobs()){
+			if(mobile.hasMultipleJobs()){
 			    return "mobilePickJob";
 			}
-			if(mobileClock.hasNoJob()){
+			if(mobile.hasNoJob()){
 			    addError("No active job found");
 			    ret = "error";
 			    return ret;
 			}
 		    }
 		    try{
-			back = mobileClock.process();
+			back = mobile.process();
 			if(!back.isEmpty()){
 			    addError(back);
 			    ret = "error";
@@ -101,7 +100,7 @@ public class MobileClockAction extends TopAction{
 			else{
 			    if(hasClockIn){
 				TimewarpManager tmwrpManager =
-				    new TimewarpManager(mobileClock.getDocument_id());
+				    new TimewarpManager(mobile.getDocument_id());
 				back = tmwrpManager.doProcess();
 			    }
 			    addMessage("Received Successfully");
@@ -120,8 +119,8 @@ public class MobileClockAction extends TopAction{
 		// here we are coming from multiple job selection
 		//
 		// mobileClock.setEmployee(employee);
-		boolean hasClockIn = mobileClock.hasClockIn();
-		back = mobileClock.process();
+		boolean hasClockIn = mobile.hasClockIn();
+		back = mobile.process();
 		if(!back.isEmpty()){
 		    addError(back);
 		    ret="error";
@@ -129,10 +128,10 @@ public class MobileClockAction extends TopAction{
 		else{
 		    if(hasClockIn){
 			TimewarpManager tmwrpManager =
-			    new TimewarpManager(mobileClock.getDocument_id());
+			    new TimewarpManager(mobile.getDocument_id());
 			back = tmwrpManager.doProcess();
 		    }
-		    location_id = mobileClock.getLocation_id();
+		    location_id = mobile.getLocation_id();
 		    addMessage("Received Successfully");
 		    ret = "final";
 		}
@@ -153,19 +152,19 @@ public class MobileClockAction extends TopAction{
 	return !location_id.isEmpty();
     }
     @StrutsParameter(depth=3)        
-    public TimeClock getMobileClock(){ 
-	if(mobileClock == null){
-	    mobileClock = new TimeClock();
+    public TimeClock getMobile(){ 
+	if(mobile == null){
+	    mobile = new TimeClock();
 	}
 	// if(!location_id.isEmpty()){
 	// mobileClock.setLocation_id();
 	// }
-	return mobileClock;
+	return mobile;
     }
     @StrutsParameter(depth=3)            
-    public void setMobileClock(TimeClock val){
+    public void setMobile(TimeClock val){
 	if(val != null){
-	    mobileClock = val;
+	    mobile = val;
 	}
     }
 
@@ -177,44 +176,46 @@ public class MobileClockAction extends TopAction{
 	if(val != null && !val.isEmpty())		
 	    action = val;
     }
-    @StrutsParameter(depth=1)        
+    @StrutsParameter(depth=2)        
     public void setLocation_id(String val){
 	if(val != null && !val.isEmpty())		
 	    location_id = val;
     }
-    @StrutsParameter(depth=1)        
+    @StrutsParameter(depth=2)        
     public void setUser_lat(Double val){
-	if(val != null)		
-	    user_lat = val;
+	if(val != null){
+	    mobile.setUser_lat(val);
+	}
     }
-    @StrutsParameter(depth=1)        
+    @StrutsParameter(depth=2)        
     public void setUser_long(Double val){
-	if(val != null)		
-	    user_long = val;
+	if(val != null){
+	    mobile.setUser_long(val);
+	}
     }
     public double getUser_lat(){
-	return user_lat;
+	return mobile.getUser_lat();
     }
     public double getUser_long(){
-	return user_long;
+	return mobile.getUser_long();
     }
     public String getTimeInfo(){
-	return mobileClock.getTimeBlock().getTimeInfo();
+	return mobile.getTimeBlock().getTimeInfo();
     }
     public String getTimeInfoNextLine(){
-	return mobileClock.getTimeBlock().getTimeInfoNextLine();
+	return mobile.getTimeBlock().getTimeInfoNextLine();
     }
     public boolean isClockOut(){
-	return mobileClock.getTimeBlock().isClockOut();
+	return mobile.getTimeBlock().isClockOut();
     }
     public boolean isClockIn(){
-	return mobileClock.getTimeBlock().isClockIn();
+	return mobile.getTimeBlock().isClockIn();
     }
     public boolean hasNextLine(){
-	return mobileClock.getTimeBlock().hasNextLine();
+	return mobile.getTimeBlock().hasNextLine();
     }
     public String getEmployee_name(){
-	return mobileClock.getEmployee().getFull_name();
+	return mobile.getEmployee().getFull_name();
     }    
 
     private void prepareLocations(){
@@ -247,6 +248,8 @@ public class MobileClockAction extends TopAction{
 				
 	if(locations == null)
 	    prepareLocations();
+	user_lat = mobile.getUser_lat();
+	user_long = mobile.getUser_long();
 	System.err.println(" lat lng "+user_lat+" "+user_long);
 	if(user_lat == 0 && user_long == 0){
 	    return false;

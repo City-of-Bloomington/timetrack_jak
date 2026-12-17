@@ -106,6 +106,12 @@ public class LocationAction extends TopAction{
 		    }
 		}
 	    }
+	    if(!id.isEmpty()){
+		back = location.doSelect();
+		if(!back.isEmpty()){
+		    addError(back);
+		}
+	    }		
 	}
 	return back;
     }

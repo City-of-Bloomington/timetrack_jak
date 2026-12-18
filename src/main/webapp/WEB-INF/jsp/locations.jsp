@@ -14,7 +14,7 @@
     <tbody>
 	<s:iterator var="one" value="#locations">
 	    <tr>
-		<td><a href="<s:property value='#application.url' />location.action?id=<s:property value='id' />">Edit</a></td>
+		<td><a href="<s:property value='#application.url' />location.action?id=<s:property value='id' />">Edit <s:property value="id" /> </a></td>
 		<td><s:property value="ip_address" /></td>
 		<td><s:property value="name" /></td>
 		<td><s:property value="street_address" /></td>

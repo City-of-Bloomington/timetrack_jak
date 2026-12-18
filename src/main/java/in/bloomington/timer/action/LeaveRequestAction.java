@@ -47,6 +47,9 @@ public class LeaveRequestAction extends TopAction{
 	resetEmployee();
 	String ret = SUCCESS;
 	String back = "";
+	doPrepare("leave Request");
+	getLeave();
+	getEmployee();
 	getLeave();
 	if(action.startsWith("Submit Request")){
 	    leave.setInitiated_by(user.getId());
@@ -207,6 +210,14 @@ public class LeaveRequestAction extends TopAction{
 	    document = leave.getDocument();
 	return document;
     }
+    @StrutsParameter(depth=2)    
+    public Group getGroup(){
+	if(job == null)
+	    job = leave.getJob();
+	if(job != null)
+	    return job.getGroup();
+	return null;
+    }
     public boolean hasDocument(){
 	getDocument();
 	return document != null;
@@ -300,7 +311,12 @@ public class LeaveRequestAction extends TopAction{
     public boolean isCancelled(){
 	return leave.isCancelled();
     }
-    
+    public String getStartDate(){
+	return leave.getStartDate();
+    }
+    public String getLastDate(){
+	return leave.getLastDate();
+    }    
     public String getReviewerName(){
 	return leave.getReviewer().getFull_name();
     }
@@ -463,6 +479,8 @@ public class LeaveRequestAction extends TopAction{
 	    }
 	}
 	else{
+	    if(employee == null)
+		getEmployee();
 	    job = employee.getJob();
 	    job_id = job.getId();
 	}
@@ -548,8 +566,9 @@ public class LeaveRequestAction extends TopAction{
 	}
 	// to requester we don not include the following text
 	String email_msg2 = email_msg;
-	//	
-	email_msg += "Go to Time Track Leave Review (https://bloomington.in.gov/timetrack/leave_review.action) to review this request.\n\n";
+	//
+	
+	email_msg += "Go to Time Track Leave Review ("+url+"leave_review.action) to review this request.\n\n";
 	
 	MailHandle mailer = new
 	    MailHandle(mail_host,

@@ -86,11 +86,12 @@
 		<s:textarea name="leave.requestDetails" value="%{requestDetails}" rows="4" cols="50" wrap="true" required="true" /><br />
 	    </div>
 	    <div class="button-group">
-		<s:if test="leave.id == ''">
-		    <s:submit name="action" type="button" value="Submit Request" class="button"/>
+		<s:if test="id != ''">
+		    <s:submit name="action" type="button" value="Save Changes" class="button"/>		    
+		 
 		</s:if>
 		<s:else>
-		    <s:submit name="action" type="button" value="Save Changes" class="button"/>
+		    <s:submit name="action" type="button" value="Submit Request" class="button"/>
 		</s:else>
 	    </div>
 	    <br />

@@ -18,8 +18,8 @@
 	<link rel="stylesheet" href="<s:property value='#application.url' />css/jquery-ui.theme.min-1.13.2.css" type="text/css" media="all" />
 
 	<link rel="stylesheet" href="<s:property value='#application.url' />css/main.css" type="text/css">
-
-  <title>Time Track</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Time Track</title>
   <script type="text/javascript">
     var APPLICATION_URL = '<s:property value='#application.url' />';
   </script>

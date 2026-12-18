@@ -8,25 +8,25 @@
 	<s:set var="messages" value="messages" />
 	<%@ include file="messages.jsp" %>
     </s:elseif>    
-    <h1>Cancel Leave Request <s:property value="leave.id" /> </h1>
+    <h1>Cancel Leave Request <s:property value="id" /> </h1>
     <br />
     <ul>
-	<li><b>Employee:</b> <s:property value="leave.employee" /></li>	
-	<li><b>Leave Request for Job:</b> <s:property value="leave.jobTitle" /><br /></li>
-	<Li><b>Request Date:</b> <s:property value="leave.requestDate" /></Li>
-	<li><b>Work Group:</b> <s:property value="leave.group" /></li>
-	<li><b>Group Manager to be notified:</b> <s:property value="leave.managerName"/></li>
-	<li><b>Date Range: </b><s:property value="leave.date_range" /></li>
-	<li><b>Proposed Hour Codes to be used: </b><s:property value="leave.earnCodes" /></li>
-	<li><b>Length of Proposed Leave (Total Hours): </b><s:property value="leave.totalHours" /></li>
-	<li><b>Proposed Leave Description: </b><s:property value="leave.requestDetails" /></li>
-	<li><b>Review Status: </b><s:property value="leave.reviewStatus" /></li>
+	<li><b>Employee:</b> <s:property value="employee" /></li>	
+	<li><b>Leave Request for Job:</b> <s:property value="job" /><br /></li>
+	<Li><b>Request Date:</b> <s:property value="requestDate" /></Li>
+	<li><b>Work Group:</b> <s:property value="group" /></li>
+	<li><b>Group Manager to be notified:</b> <s:property value="managerName"/></li>
+	<li><b>Date Range: </b><s:property value="date_range" /></li>
+	<li><b>Proposed Hour Codes to be used: </b><s:property value="earnCodes" /></li>
+	<li><b>Length of Proposed Leave (Total Hours): </b><s:property value="totalHours" /></li>
+	<li><b>Proposed Leave Description: </b><s:property value="requestDetails" /></li>
+	<li><b>Review Status: </b><s:property value="reviewStatus" /></li>
     </ul>
     <s:form action="leave_request" id="form_id" method="post" >
 	<s:hidden name="action2" id="action2" value="" />
-	<s:hidden name="leave.id" value="%{leave.id}" />
-	<s:hidden name="id" value="%{leave.id}" />	
-	<s:hidden name="job_id" value="%{leave.job_id}" />
+	<s:hidden name="leave.id" value="%{id}" />
+	<s:hidden name="id" value="%{id}" />	
+	<s:hidden name="job_id" value="%{job_id}" />
 	<div class="form-group">
 	    <label>Cancel Reason(s) *</label>
 	    <s:textarea name="cancel_reason" value="%{cancel_reason}" rows="4" cols="50" wrap="true" required="true" /><br />

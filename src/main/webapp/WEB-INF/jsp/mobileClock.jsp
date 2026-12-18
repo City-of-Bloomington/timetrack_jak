@@ -1,34 +1,44 @@
 <%@ include file="headerMin.jsp" %>
 <style>  
-li  
-{  
-    color:white;
-    word-wrap: break-word;
-    font-size: 3.0em;
+ li  
+ {  
+     color:white;
+     word-wrap: break-word;
+     font-size: 3.0em;
  }
-button
-{
-    background-color:#4CAF50;
-    color: white;
-    border: none;
-    font-size: 3.0em;
-    padding: 15px 32px;
-    text-align: center;
+ button
+ {
+     background-color:#4CAF50;
+     color: white;
+     border: none;
+     font-size: 3.0em;
+     padding: 15px 32px;
+     text-align: center;
  }
-a:link {
-  color: yellow;
-}
+ a:link {
+     color: yellow;
+ }
 
-/* visited link */
-a:visited {
-  color: #4CAF50;
-}
+ /* visited link */
+ a:visited {
+     color: #4CAF50;
+ }
 
-/* mouse over link */
-a:hover {
-  color: red;
-}
+ /* mouse over link */
+ a:hover {
+     color: red;
+ }
+ .cards {
+     display: grid;
+     grid-template-columns: 1fr;
+     gap: 1rem;
+ }
 
+ @media (min-width: 768px) {
+     .cards {
+	 grid-template-columns: repeat(3, 1fr);
+     }
+ }
 </style>  
 <br /><br />
 <h1 style="font-size:3em">TimeTrack Mobile Login </h1>
@@ -73,18 +83,18 @@ a:hover {
 <%@ include file="footer.jsp" %>
 </div>
 <script type="text/javascript" src="<s:property value='#application.url' />js/mobile-clock.js"></script>
-				
+
 <script type="text/javascript">
-<s:if test="hasErrors()">
+ <s:if test="hasErrors()">
  window.onload = function(){
      <s:iterator var="one" value="errors">
      alert("<s:property />");
      </s:iterator>
  }
  </s:if>
-function verifyLocation(){
-		
-}
+ function verifyLocation(){
+     
+ }
  function geoFindLocation() {
      var lat_id = document.getElementById("lat_id");
      var lng_id = document.getElementById("lng_id");

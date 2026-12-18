@@ -6,10 +6,11 @@
  *
 	-->
 <div class="internal-page">
-<s:form action="groupManager" id="form_id" method="post">
-    <s:hidden name="action2" id="action2" value="" />
-    <s:hidden name="groupManager.group_id" value="%{group_id}" />
-    <s:hidden name="groupManager.id" value="%{id}" />	
+    <s:form action="groupManager" id="form_id" method="post">
+	<s:hidden name="action2" id="action2" value="" />
+	<s:hidden name="groupManager.group_id" value="%{group_id}" />
+	<s:hidden name="groupManager.id" value="%{id}" />
+	<s:hidden name="id" value="%{id}" />	
     <h1>Edit Group Manager </h1>
     <s:if test="hasErrors()">
 	<div class="errors">

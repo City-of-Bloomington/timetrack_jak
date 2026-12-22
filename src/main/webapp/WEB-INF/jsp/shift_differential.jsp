@@ -6,6 +6,11 @@
     <s:else>
 	<h1>New Shift Differentail Code</h1>
     </s:else>
+    <p>
+	These codes are used in Police timewarp to add to csv file when
+	employee uses one of overtime earn codes such as OTt1.0, OTt1.5 etc.
+	This is needed for employee taking shifts in none desirable times so they are paid extra by adding these Differentail codes to their pay
+    </p>
     <s:form action="shiftDifferential" id="form_id" method="post" >
 	<s:if test="hasMessages()">
 	    <s:set var="messages" value="%{messages}" />			
